@@ -140,7 +140,33 @@ small{display:block;font-weight:500;color:#475569;font-size:16px;margin:4px 0 0 
 details[open] summary{margin-bottom:14px}
 </style></head><body><main class="portal-container">
 <header><h1>Kuiz Sekolah Rendah</h1><p class="subtitle">Pilih darjah untuk melihat latihan.</p></header>
-<details name="kelas" id="darjah3"><summary>Darjah 3<small>Bahasa Melayu · Membina Ayat</small></summary><div class="quiz-card"><div><span class="quiz-badge">Bahasa Melayu</span><h2 class="quiz-title">Membina Ayat</h2><p class="quiz-description">Lengkapkan ayat dan susun kad perkataan. Cuba tiga ayat dahulu!</p></div><a class="launch-btn" href="BM_Darjah3.html">Mula latihan</a></div></details><details name="kelas" id="darjah4"><summary>Darjah 4<small>13 modul · Sains, Bahasa Melayu, Bahasa Inggeris dan Matematik</small></summary><section class="quiz-grid">
+<style>
+#family{background:#eff6ff;border:1px solid #bfd8fa;border-radius:18px;padding:18px;margin-bottom:24px;color:#173861;line-height:1.65;overflow-wrap:anywhere}
+#family summary{background:none;font-size:16px;border:none;padding:6px 0;margin:0}
+#family details{margin:6px 0}
+#family input,#family button{max-width:100%;box-sizing:border-box;border-radius:10px;padding:10px;font:inherit;margin:4px 5px 4px 0;border:1px solid #b4cae2}
+#family button{background:#194cae;color:white;cursor:pointer}
+#family progress{display:block;width:100%;accent-color:#078578}
+#player{font-size:20px}
+</style>
+<section id="family">
+<strong id="player">Kemajuan saya</strong>
+<progress id="level" aria-label="XP"></progress><small id="goal"></small>
+<details><summary id="summary">Rekod latihan</summary>
+10 XP bagi setiap latihan. Bonus berdasarkan markah terbaik sahaja (80–99% +15 XP, 100% +25 XP).
+<ul id="history"></ul></details>
+<div id="access" hidden>
+<form id="login" method="post" autocomplete="off">
+<label>Nama samaran <input id="nick" placeholder="PandaBiru" pattern="[A-Za-z][A-Za-z0-9_]{2,19}" maxlength="20" required autocapitalize="none" spellcheck="false" title="3–20 aksara. Mulakan dengan huruf."></label>
+<label>PIN 6 digit <input id="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" required autocomplete="off" style="width:8em;letter-spacing:.2em"></label>
+<div><button id="enter">Log masuk</button><button id="register" style="background:#08756b">Daftar baharu</button></div>
+</form>
+<small>Pilih nama rekaan seperti PandaBiru. Jangan gunakan nama sebenar atau PIN peranti. Ingat PIN kamu kerana PIN tidak boleh ditetapkan semula.<br>Untuk bermain sebagai tetamu, terus pilih darjah di bawah.</small>
+</div>
+<button hidden id="logout">Log keluar</button>
+<div role="status" id="familyMsg"></div></section>
+<details name="kelas" id="darjah3"><summary>Darjah 3<small>Bahasa Melayu · Membina Ayat</small></summary><div class="quiz-card"><div><span class="quiz-badge">Bahasa Melayu</span><h2 class="quiz-title">Membina Ayat</h2><p class="quiz-description">Lengkapkan ayat dan susun kad perkataan. Cuba tiga ayat dahulu!</p></div><a class="launch-btn" href="BM_Darjah3.html">Mula latihan</a></div>
+<div class="quiz-card"><div><span class="quiz-badge">Bahasa Melayu</span><h2 class="quiz-title">Membina Ayat 2</h2><p class="quiz-description">Susun lapan ayat. Satu peluang bagi setiap ayat.</p></div><a class="launch-btn" href="BM_Darjah3_Ujian.html">Mula</a></div></details><details name="kelas" id="darjah4"><summary>Darjah 4<small>13 modul · Sains, Bahasa Melayu, Bahasa Inggeris dan Matematik</small></summary><section class="quiz-grid">
 
             <div class="quiz-card">
                 <div>
@@ -268,4 +294,4 @@ if(panel instanceof HTMLDetailsElement)panel.open=true
 }
 buka()
 window.onhashchange=buka
-</script></body></html>
+</script><script src="supabase.min.js"></script><script src="levels.js"></script><script src="family.js"></script></body></html>

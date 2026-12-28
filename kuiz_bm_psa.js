@@ -325,6 +325,7 @@
     const b = document.getElementById('scoreBanner');
     b.innerHTML = `<div class="score-main">Jumlah: ${total} / ${max} (${pct}%) — ${msg}</div><table class="score-table">${rows}</table>
       <div class="score-note">Bahagian A disemak automatik. Bahagian B (jawapan bertulis), C dan D ialah anggaran. Ibu/ayah boleh menukar markah dalam kotak di bawah setiap soalan penulisan.</div>`;
+    window.offerSave?.(b,pct);
     b.style.display = 'block';
   }
 

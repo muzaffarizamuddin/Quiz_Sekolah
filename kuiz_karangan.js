@@ -445,6 +445,7 @@
     banner.innerHTML = `<div class="score-main">Markah latihan susun & klik: ${got} / ${total} (${pct}%) — ${msg}</div>
       <div class="score-note">Karangan bertulis yang disemak: <b>${essays}</b> / ${K.items.length}. Lihat senarai semak di bawah setiap karangan.
       Bandingkan juga dengan <b>Karangan Contoh</b>.</div>`;
+    window.offerSave?.(banner,pct);
     banner.style.display = 'block';
     document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('resetBtn').style.display = 'block';

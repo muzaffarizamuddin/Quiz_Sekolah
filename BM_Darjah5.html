@@ -4,6 +4,8 @@
 <body><main>
 <a href="index.html#darjah5">← Darjah 5</a> &nbsp; / &nbsp; Bahasa Melayu
 <h1>Praktis Karangan</h1>
+<div id="live" aria-live="polite"></div><button id="restart">Mula semula sesi</button>
+<p>Markah berdasarkan percubaan pertama. Karangan E dan F dikira sebagai latihan selesai sahaja.</p><script src="levels.js"></script>
 <label>Latihan <select id="menu"></select></label>
 <section id="panel"></section>
 </main><script src="penulisan.js"></script><script>
@@ -114,6 +116,8 @@ function show(){
  shuffle([0,2,4]).forEach((k,j)=>{
   const sample=pairs[k]
   const b=button(panel,'Contoh '+ 'ABC'[j]+' · '+sample.trim().split(/\s+/).length+' patah perkataan\n'+sample,()=>{
+   if(k)levels.first(menu.selectedIndex,i,false)
+   else levels.complete(menu.selectedIndex,i,true)
    note.hidden=false
    note.textContent=(k?'Cuba bandingkan lagi. ':'Tepat! ')+pairs[k+1]
    b.disabled=true
@@ -138,7 +142,8 @@ function show(){
 let set
 groups.push(['Bahagian E · Taip karangan',topics],['Bahagian F · Tulis di atas kertas',topics])
 groups.forEach(([label],j)=>menu.add(new Option((j+1)+' · '+label,j)))
-function start(){if(menu.selectedIndex>=3){if(set!==topics)i=0;set=topics;writing(menu.selectedIndex===4);return}i=0;set=groups[menu.selectedIndex][1];show()}
+function start(){if(menu.selectedIndex>=3){i=levels.next(menu.selectedIndex);set=topics;writing(menu.selectedIndex===4);return}i=levels.next(menu.selectedIndex);set=groups[menu.selectedIndex][1];show()}
+menu.selectedIndex=Math.max(0,groups.findIndex(([,rows],g)=>Array.from({length:g===3?8:rows.length}).some((_,j)=>!levels.data[g+'-'+j]?.done)))
 menu.onchange=start
 start()
-</script></body></html>
+</script><script src="supabase.min.js"></script><script src="family.js"></script></body></html>

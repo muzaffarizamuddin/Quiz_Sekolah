@@ -153,13 +153,24 @@ function writing(paper){
    area.innerHTML='<h3>Karangan di atas kertas</h3><p>Sediakan kertas dan pensel. Tulis tajuk dan karangan dengan ayat sendiri. Apabila siap, semak perkara berikut.</p>'+
     ['Saya menjawab soalan.','Saya menyemak ejaan, huruf besar dan tanda baca.','Saya mengira jumlah perkataan.'].map(s=>'<label class="tick"><input type="checkbox"> '+s+'</label>').join('')+
     '<p>Serahkan kertas kepada ibu atau ayah untuk disemak.</p>'
+   const checks=[...area.querySelectorAll('input')]
+   const done=button(area,'Tandakan selesai',()=>{
+    levels.complete(4,i,null)
+    done.disabled=true
+    done.textContent='✓ Selesai'
+   })
+   done.disabled=true
+   if(levels.data['4-'+i]?.done)done.textContent='✓ Selesai'
+   else area.onchange=()=>done.disabled=!checks.every(c=>c.checked)
    return
   }
   area.innerHTML='<h3><label for="essay">Karangan saya</label></h3><textarea lang="ms" spellcheck="true" id="essay" rows="9" placeholder="Taip karangan kamu di sini…"></textarea><b role="status"></b><br><small></small><h3>Semakan asas</h3><p>Warna kuning menandakan bahagian yang boleh kamu semak. Hanya beberapa kesalahan lazim dapat dikesan. Minta orang dewasa menyemak isi dan susunan ayat juga.</p><div class="review"></div>'
   if(example)addExample(area,example)
   const input=area.querySelector('textarea'),count=area.querySelector('b'),saved=area.querySelector('small')
-  const key='bm5:draf:'+title
-  try{if(!drafts.has(key))drafts.set(key,localStorage.getItem(key)||'')}catch{}
+  const signed=!!sessionStorage.getItem('quiz-ticket')
+  const storage=signed?sessionStorage:localStorage
+  const key=(signed?'quiz-drafts:':'bm5:draf:')+title
+  try{if(!drafts.has(key))drafts.set(key,storage.getItem(key)||'')}catch{}
   input.value=drafts.get(key)||''
   function update(){
    const value=input.value
@@ -170,12 +181,18 @@ function writing(paper){
    review(value,area.querySelector('.review'))
    drafts.set(key,value)
    try{
-    if(value)localStorage.setItem(key,value)
-    else localStorage.removeItem(key)
+    if(value)storage.setItem(key,value)
+    else storage.removeItem(key)
     saved.textContent=value?'Draf disimpan dalam pelayar ini.':'Draf akan disimpan dalam pelayar ini.'
+    if(signed)saved.textContent='Draf hanya disimpan dalam tab ini sehingga log keluar.'
    }catch{saved.textContent='Draf hanya tersedia selagi halaman ini dibuka.'}
   }
-  input.oninput=update
+  const finish=button(area,'Tandakan selesai',()=>{
+   levels.complete(3,i,null)
+   finish.disabled=true;finish.textContent='✓ Selesai'
+  })
+  finish.disabled=!input.value.trim()
+  input.oninput=()=>{update();finish.disabled=!input.value.trim()}
   update()
  }
  select.onchange=loadTopic

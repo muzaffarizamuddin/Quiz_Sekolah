@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membina Ayat 2 · Darjah 3</title><link rel="stylesheet" href="praktis.css">
+<body><main><a href="index.html#darjah3">← Darjah 3</a>
+<h1>Membina Ayat 2</h1>
+<div id="live" aria-live="polite"></div><button id="restart">Mula semula sesi</button>
+<p>Susun semua kad. Tekan kad dalam ayat untuk mengalihkannya semula. Selepas dihantar, jawapan dikunci hingga sesi dimulakan semula.</p>
+<section id="panel"></section></main>
+<script src="levels.js"></script><script src="supabase.min.js"></script><script src="family.js"></script>
+<script>
+const items=[
+ ['🐈 🐟','Kucing itu|makan|ikan|di dapur'],
+ ['👦 📚','Yusuf|meminjam|dua buah buku|dari perpustakaan'],
+ ['🌻 💧','Ibu|menyiram|pokok bunga|setiap pagi'],
+ ['🚲 🌳','Adik|menunggang|basikal|di taman'],
+ ['🍎 🧺','Ayah|memasukkan|buah epal|ke dalam bakul'],
+ ['🐇 🥕','Siti|memberikan|lobak merah|kepada arnabnya'],
+ ['🌧️ ☂️','Amir|membuka|payung|kerana hujan lebat'],
+ ['🏫 🧹','Murid-murid|menyapu|lantai kelas|sebelum pulang']
+]
+const panel=document.querySelector('#panel')
+function show(){
+ const j=items.findIndex((_,i)=>!levels.data['0-'+i]?.done)
+ if(j===-1){
+  panel.innerHTML='<h2>Sesi selesai!</h2><p>Semak semula jawapan kamu.</p>'
+  items.forEach(([,s],i)=>{
+   const r=levels.data['0-'+i],p=document.createElement('p')
+   p.textContent=(i+1)+'. '+(r.ok?'✓ ':'✗ ')+r.answer+'.'+(r.ok?'':' Jawapan betul ialah “'+s.replaceAll('|',' ')+'.”')
+   panel.append(p)
+  })
+  return
+ }
+ const [cue,s]=items[j],words=s.split('|'),picked=[]
+ const cards=words.map((w,i)=>i)
+ do{for(let i=cards.length-1;i>0;i--){
+  const k=Math.floor(Math.random()*(i+1));[cards[i],cards[k]]=[cards[k],cards[i]]
+ }}while(cards.every((v,i)=>i===v))
+ panel.innerHTML='<b>Ayat '+(j+1)+' daripada '+items.length+'</b><div class="scene">'+cue+'</div><h3>Ayat saya</h3><div class="line"></div><div class="bank"></div><button class="primary" disabled>Hantar jawapan</button><p role="status"></p>'
+ const [line,bank,send,msg]=panel.querySelectorAll('.line,.bank,.primary,[role=status]')
+ function draw(){
+  line.textContent=picked.length?'':'Pilih kad di bawah.'
+  bank.replaceChildren()
+  for(const i of [...picked,...cards.filter(i=>!picked.includes(i))]){
+   const b=document.createElement('button'),inLine=picked.includes(i)
+   b.textContent=words[i]
+   b.onclick=()=>{if(inLine)picked.splice(picked.indexOf(i),1);else picked.push(i);draw()}
+   ;(inLine?line:bank).append(b)
+  }
+  send.disabled=picked.length!==words.length
+ }
+ send.onclick=()=>{
+  const answer=picked.map(i=>words[i]).join(' '),ok=answer===words.join(' ')
+  levels.complete(0,j,ok,answer)
+  line.textContent=answer+'.'
+  msg.textContent=ok?'✓ Tepat!':'✗ Jawapan dikunci. Ayat yang betul ialah “'+words.join(' ')+'.”'
+  send.textContent=j===items.length-1?'Lihat keputusan':'Seterusnya →'
+  send.onclick=show
+ }
+ draw()
+}
+show()
+</script></body></html>

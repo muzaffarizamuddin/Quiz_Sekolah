@@ -4,6 +4,8 @@
 <body><main>
 <a href="index.html#darjah3">← Darjah 3</a> &nbsp; / &nbsp; Bahasa Melayu
 <h1>Membina Ayat</h1>
+<div id="live" aria-live="polite"></div><button id="restart">Mula semula sesi</button>
+<p>Markah berdasarkan percubaan pertama.</p><script src="levels.js"></script>
 <label>Latihan <select id="menu"></select></label>
 <section id="panel"></section>
 </main><script>
@@ -82,6 +84,7 @@ function show(){
  <div class="tools"></div><div role="status"></div>`
  const [line,bank,tools,msg]=panel.querySelectorAll('.line,.bank,.tools,[role=status]')
  function done(sentence){
+  levels.complete(menu.selectedIndex,i,true)
   line.textContent=sentence
   line.classList.add('answer')
   bank.replaceChildren()
@@ -96,7 +99,7 @@ function show(){
   for(const w of shuffle(words)){
    const b=button(bank,w,()=>{
     if(w===words[0])done(s.replace('___',w))
-    else{b.disabled=true;msg.textContent='Cuba lagi. '+hint}
+    else{levels.first(menu.selectedIndex,i,false);b.disabled=true;msg.textContent='Cuba lagi. '+hint}
    })
   }
   button(tools,'Petunjuk',()=>msg.textContent=hint)
@@ -110,6 +113,7 @@ function show(){
  for(const w of order){
   const b=button(bank,w,()=>{
    if(w!==words[used.length]){
+    levels.first(menu.selectedIndex,i,false)
     msg.textContent=used.length?'Hampir! Cuba kad lain atau tekan Petunjuk.':'Cari orang yang melakukan perbuatan itu.'
     return
    }
@@ -125,7 +129,8 @@ function show(){
 
 let set
 groups.forEach(([label],j)=>menu.add(new Option((j+1)+' · '+label,j)))
-function start(){i=0;set=groups[menu.selectedIndex][1];show()}
+function start(){i=levels.next(menu.selectedIndex);set=groups[menu.selectedIndex][1];show()}
+menu.selectedIndex=Math.max(0,groups.findIndex(([,rows],g)=>rows.some((_,j)=>!levels.data[g+'-'+j]?.done)))
 menu.onchange=start
 start()
-</script></body></html>
+</script><script src="supabase.min.js"></script><script src="family.js"></script></body></html>

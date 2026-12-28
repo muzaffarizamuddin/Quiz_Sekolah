@@ -507,6 +507,7 @@
     banner.innerHTML = `<div class="score-main">Markah: ${got} / ${total} (${pct}%) — ${msg}</div>
       <div class="score-grid">${rows}${typeRows}</div>
       <div class="score-note">Soalan bertulis (Tahap 3) disemak secara automatik menggunakan kata kunci. Ibu/Ayah boleh tukar markah dengan butang di bawah setiap jawapan.</div>`;
+    window.offerSave?.(banner,pct);
     banner.style.display = 'block';
   }
 

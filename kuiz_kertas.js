@@ -343,6 +343,7 @@
     const b = document.getElementById('scoreBanner');
     b.innerHTML = `<div class="score-main">Jumlah: ${total} / ${max} (${pct}%) — ${msg}</div><table class="score-table">${rows}</table>
       <div class="score-note">Jawapan bertulis disemak menggunakan kata kunci. Ibu/ayah boleh menukar markah di bawah setiap jawapan bertulis.</div>`;
+    window.offerSave?.(b,pct);
     b.style.display = 'block';
   }
 

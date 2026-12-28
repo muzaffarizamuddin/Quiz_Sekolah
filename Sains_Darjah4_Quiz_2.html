@@ -551,6 +551,7 @@ function gradeQuiz() {
   let msg = pct >= 80 ? 'Hebat! Kamu memang pakar Sains!' : pct >= 60 ? 'Bagus! Sedikit lagi latihan untuk dapat skor penuh!' : 'Jangan putus asa! Boleh cuba sekali lagi ya!';
 
   const scoreBanner = document.getElementById('scoreBanner');
+  window.recordQuiz?.(pct);
   scoreBanner.innerHTML = 'Markah Kamu: ' + correctCount + ' / ' + total + ' (' + pct + '%) — ' + msg;
   scoreBanner.style.display = 'block';
 
@@ -571,5 +572,5 @@ function resetQuiz() {
 
 window.onload = renderQuiz;
 </script>
-</body>
+<script src="supabase.min.js"></script><script src="family.js"></script></body>
 </html>

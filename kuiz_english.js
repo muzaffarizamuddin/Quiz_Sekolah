@@ -287,6 +287,7 @@
     const b = document.getElementById('scoreBanner');
     b.innerHTML = `<div class="score-main">Total: ${total} / ${max} (${pct}%) — ${msg}</div><table class="score-table">${rows.join('')}</table>
       <div class="score-note">Parts 1–5 are marked automatically. Parts 6–7 are estimates. Parents can change the mark in the box under each writing task.</div>`;
+    window.offerSave?.(b,pct);
     b.style.display = 'block';
   }
 
