@@ -8,7 +8,7 @@
 <p>Markah berdasarkan percubaan pertama. Karangan E dan F dikira sebagai latihan selesai sahaja.</p><script src="levels.js"></script>
 <label>Latihan <select id="menu"></select></label>
 <section id="panel"></section>
-</main><script src="penulisan.js"></script><script>
+</main><script src="supabase.min.js"></script><script src="family.js"></script><script src="penulisan.js"></script><script>
 const panel=document.querySelector('#panel'), menu=document.querySelector('#menu')
 let i=0
 function shuffle(a){
@@ -146,4 +146,4 @@ function start(){if(menu.selectedIndex>=3){i=levels.next(menu.selectedIndex);set
 menu.selectedIndex=Math.max(0,groups.findIndex(([,rows],g)=>Array.from({length:g===3?8:rows.length}).some((_,j)=>!levels.data[g+'-'+j]?.done)))
 menu.onchange=start
 start()
-</script><script src="supabase.min.js"></script><script src="family.js"></script></body></html>
+</script></body></html>

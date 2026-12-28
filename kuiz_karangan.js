@@ -229,9 +229,27 @@
         counter.innerHTML = `Patah perkataan: <b class="${wc >= (K.minWords || 80) ? 'ok' : 'low'}">${wc}</b> / sasaran ${K.minWords || 80} &nbsp;•&nbsp; Perenggan: <b>${paras}</b>`;
       };
       ta.addEventListener('input', updateCount);
+      const taskId=location.pathname.split('/').pop().replace('.html','')+'_'+ki;
+      const cloud=window.cloudWriting?.(taskId);
+      const status=el('div','counter');
+      status.setAttribute('role','status');
+      if(cloud){
+        ta.disabled=true;
+        cloud.listen(text=>status.textContent=text);
+        status.textContent='Memuatkan draf…';
+        cloud.ready.then(data=>{
+          if(ta.isConnected){ta.value=data.draft?.text||'';updateCount();ta.disabled=false;status.textContent='✓ Draf akaun tersedia';}
+        }).catch(()=>status.textContent='Gagal memuatkan draf. Muat semula halaman.');
+        ta.addEventListener('input',()=>cloud.save({text:ta.value}));
+      }else{
+        const key='karangan:'+taskId;
+        ta.value=localStorage.getItem(key)||'';
+        ta.addEventListener('input',()=>localStorage.setItem(key,ta.value));
+      }
       updateCount();
       wrap.appendChild(ta);
       wrap.appendChild(counter);
+      if(cloud){wrap.appendChild(status);queueMicrotask(()=>window.showTeacherFeedback?.(taskId,wrap));}
 
       const row = el('div', 'btn-row');
       const hintPanel = el('div', 'panel hint-panel', renderHints(item));
@@ -241,7 +259,10 @@
       const toggle = (panel) => () => { panel.style.display = panel.style.display === 'block' ? 'none' : 'block'; };
       const bHint = el('button', 'btn btn-hint', '💡 Petunjuk (isi penting)'); bHint.type = 'button'; bHint.onclick = toggle(hintPanel);
       const bModel = el('button', 'btn btn-model', '📖 Tunjuk Karangan Contoh'); bModel.type = 'button'; bModel.onclick = toggle(modelPanel);
-      const bCheck = el('button', 'btn btn-check', '✅ Semak karangan saya'); bCheck.type = 'button'; bCheck.onclick = () => checkEssay(ki, true);
+      const bCheck = el('button', 'btn btn-check', '✅ Semak karangan saya'); bCheck.type = 'button'; bCheck.onclick = async () => {
+        if(cloud&&ta.value.trim()&&!(await cloud.save({text:ta.value},true)))return;
+        checkEssay(ki,true);
+      };
       row.append(bHint, bModel, bCheck);
       wrap.appendChild(row);
       wrap.append(hintPanel, modelPanel, checkPanel);

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz Sekolah | Admin</title>
+<link rel="stylesheet" href="admin.css">
+<main>
+<header><div><a href="index.html">← Quiz Sekolah</a><h1>Admin dashboard</h1></div><button id="logout" hidden>Lock dashboard</button></header>
+<form id="login"><h2>Administrator access</h2><label for="key">Access key</label><input id="key" type="password" required autocomplete="off"><button>Unlock</button></form>
+<p id="status" role="status"></p>
+<section id="dashboard" hidden>
+<div class="metrics" id="metrics"></div>
+<p class="muted">Visitor counts are approximate unique browsers, including guests. Active means seen in the past 5 minutes. Tracking begins with this update.</p>
+<section><div class="heading"><h2>Students and scores</h2><button id="refresh">Refresh</button></div><input id="filter" placeholder="Find nickname" aria-label="Find nickname"><div id="users"></div></section>
+<section id="writing" hidden><h2 id="student"></h2><div id="scores"></div><h3>Saved writing</h3><div id="papers"></div><div id="editor" hidden>
+<h3 id="task"></h3><label for="version">View version</label><select id="version"><option value="submitted">Last submission</option><option value="draft">Current draft</option></select><div id="original"></div>
+<form id="review"><label for="corrected">Suggested correction</label><textarea id="corrected" rows="7" maxlength="30000"></textarea><label for="notes">Feedback for the student</label><textarea id="notes" rows="4" maxlength="10000"></textarea><label for="mark">Teacher's mark (%) · optional</label><input id="mark" type="number" min="0" max="100" step="1"><button>Save feedback</button></form></div></section>
+</section>
+</main><script src="supabase.min.js"></script><script src="admin.js"></script>
+</html>

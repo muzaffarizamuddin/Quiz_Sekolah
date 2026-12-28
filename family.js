@@ -9,6 +9,29 @@
   return data
  }
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+ // Anonymous browser identifier, used only for visitor counts.
+ try{
+  let visitor=localStorage.getItem('quiz-visitor')
+  if(!visitor){visitor=crypto.randomUUID();localStorage.setItem('quiz-visitor',visitor)}
+  const visit=()=>{if(!document.hidden)db.rpc('quiz_visit',{visitor,token:active||null}).then(()=>{}).catch(()=>{})}
+  visit();setInterval(visit,120000)
+  document.addEventListener('visibilitychange',visit)
+ }catch{}
+ window.showTeacherFeedback=async(task,parent)=>{
+  if(!active)return
+  try{
+   const {data,error}=await db.rpc('quiz_feedback',{token:active,exercise:task})
+   if(error||!data||!parent.isConnected)return
+   const box=document.createElement('details');box.open=true
+   box.style.cssText='background:#e6f7ed;padding:12px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere'
+   const summary=document.createElement('summary');summary.textContent='Maklum balas guru'+(data.mark==null?'':' · '+data.mark+'%');box.append(summary)
+   for(const [label,text] of [['Ulasan',data.notes],['Cadangan pembetulan',data.corrected]]){
+    if(!text)continue
+    const h=document.createElement('strong');h.textContent=label;const p=document.createElement('p');p.style.whiteSpace='pre-wrap';p.textContent=text;box.append(h,p)
+   }
+   parent.append(box)
+  }catch{}
+ }
  const guest='quiz-guest'
  const read=()=>JSON.parse(localStorage.getItem(guest)||'{}')
  const points=best=>10+(best===100?25:best>=80?15:0)
@@ -35,6 +58,61 @@
   setTimeout(()=>note.remove(),4000)
   return note.textContent.startsWith("✓")
  }
+ if(active){
+  const drafts=new Map()
+  window.cloudWriting=task=>{
+   if(drafts.has(task))return drafts.get(task)
+   let revision, timer, pending, chain=Promise.resolve(), status=()=>{}, last, inFlight=0, current
+   async function rpc(op,payload){
+    const args={token:active,task,op}
+    if(op!=='load')Object.assign(args,{payload,expected:revision})
+    const {data,error}=await db.rpc('quiz_writing',args)
+    if(error||data?.error)throw Error(data?.error||error.message)
+    revision=data.revision
+    return data
+   }
+   const ready=rpc('load').then(data=>{current=data;return data})
+   ready.catch(()=>{})
+   function flush(){
+    clearTimeout(timer)
+    if(!pending)return chain
+    const item=pending
+    pending=null
+    inFlight++
+    chain=chain.catch(()=>{}).then(async()=>{
+     try{
+      await ready
+      await rpc(item.op,item.payload)
+      current.draft=item.payload
+      if(item.op==='submit')current.submitted=item.payload
+      if(!pending)status('✓ Disimpan dalam akaun')
+      return true
+     }catch(error){
+      status(error.message==='conflict'?'Draf berubah pada peranti lain. Salin jawapan sebelum muat semula.':'Gagal menyimpan dalam akaun. Cuba lagi.')
+      if(!pending)pending=item
+      return false
+     }finally{inFlight--}
+    })
+    return chain
+   }
+   const api={ready,flush,dirty:()=>!!pending||inFlight>0,listen(fn){status=fn},save(payload,submit=false){
+    const snapshot=JSON.stringify(payload)
+    if(current)current.draft=JSON.parse(snapshot)
+    if(!submit&&snapshot===last)return
+    last=snapshot
+    pending={op:submit?'submit':'save',payload:JSON.parse(snapshot)}
+    status('Menyimpan…')
+    clearTimeout(timer)
+    if(submit)return flush()
+    timer=setTimeout(flush,700)
+   }}
+   drafts.set(task,api)
+   return api
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)drafts.forEach(d=>d.flush())})
+  document.addEventListener('focusout',()=>drafts.forEach(d=>d.flush()))
+  window.addEventListener('beforeunload',e=>{if([...drafts.values()].some(d=>d.dirty?.())){e.preventDefault();e.returnValue=''}})
+ }
  if(!root)return
  const el=id=>document.getElementById(id)
  const tell=t=>el('familyMsg').textContent=t
@@ -46,7 +124,7 @@
    const id=status.dataset.paper
    const who=active&&sessionStorage.getItem(key)?'student:'+name:'guest'
    const current=JSON.parse(localStorage.getItem('paper-summary:'+who+':'+id)||'null')
-   if(current&&!current.final&&who!=='guest'&&!sessionStorage.getItem('quiz-drafts:paper:'+who+':'+id))current.done=0
+   
    const best=list.find(r=>r.exercise===id)?.best
    status.textContent=(current?.final?'✓ Selesai · '+current.percent+'%':current?.done?Math.round(current.done*100/(current.spaces||31))+'% diisi · '+(current.percent==null?'Dalam proses':'Simpan keputusan'):best!=null?'✓ Selesai':'Belum mula')+(best!=null?' · Terbaik '+best+'%':'')
    if(current?.done)status.parentElement.nextElementSibling.textContent=current.final?'Semak':'Sambung'
@@ -79,6 +157,9 @@
   if(data==='expired'){
    guestView()
    return tell('Sesi tamat. Log masuk semula.')
+  }
+  for(const card of document.querySelectorAll('[data-paper]')){
+   try{const result=await window.cloudWriting(card.dataset.paper).ready;const draft=result.draft;if(draft){const spaces=draft.parts.reduce((n,p)=>n+p.answers.length,0);localStorage.setItem('paper-summary:student:'+data.name+':'+card.dataset.paper,JSON.stringify({done:draft.done||0,spaces,percent:draft.percent,final:draft.final}))}}catch{}
   }
   render(data.name,Object.entries(data.scores).map(([exercise,best])=>({exercise,best,xp:points(best)})))
  }

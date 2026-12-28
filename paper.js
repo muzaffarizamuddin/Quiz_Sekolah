@@ -6,8 +6,11 @@ const storage=owner==='guest'?localStorage:sessionStorage
 const key='quiz-drafts:paper:'+owner+':'+id
 const summaryKey='paper-summary:'+owner+':'+id
 const sections=paper.sections,letters=paper.labels||'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-const state=JSON.parse(storage.getItem(key)||'null')||{page:0,parts:sections.map(s=>({answers:s.boxes.map(()=>''),marks:[],locked:false}))}
-const parts=state.parts
+const cloud=window.cloudWriting?.(id)
+let state=JSON.parse(storage.getItem(key)||'null')||{page:0,parts:sections.map(s=>({answers:s.boxes.map(()=>''),marks:[],locked:false}))}
+let parts=state.parts
+let initialising=true
+let submitted=false
 const spaces=sections.reduce((n,s)=>n+s.boxes.length,0)
 const marksTotal=sections.reduce((n,s)=>n+s.points*(s.key||s.samples).length,0)
 document.querySelector('progress').max=spaces
@@ -30,6 +33,8 @@ function save(){
  $('count').textContent=done+'/'+spaces+' ruang diisi'
  document.querySelector('progress').value=done
  storage.setItem(key,JSON.stringify(state))
+ if(!initialising)cloud?.save(state,submitted)
+ submitted=false
  localStorage.setItem(summaryKey,JSON.stringify({done,spaces,percent:state.percent,final:state.final}))
 }
 function box(tag,rect,label){
@@ -61,6 +66,7 @@ function draw(){
  $('submit').onclick=()=>{
   if(!a.every(filled)){$('notice').textContent='Lengkapkan semua ruang dalam bahagian ini dahulu.';return}
   if(!confirm('Hantar '+(paper.unit||'Bahagian')+' '+letters[i]+'? Jawapan akan dikunci.'))return
+  submitted=true
   r.locked=true
   r.marks=manual?s.samples.map(()=>''):s.key.map((k,j)=>same(a[j],k)?s.points:0)
   selected=null;draw();review.scrollIntoView({block:'nearest'})
@@ -158,19 +164,25 @@ function draw(){
   end.disabled=!!state.final
   end.onclick=async()=>{
    end.disabled=true
-   if(await window.recordQuiz(state.percent)){state.final=true;draw()}
+   if(await window.recordQuiz(state.percent)){state.final=true;submitted=true;draw();await cloud?.flush()}
    else end.disabled=false
   }
   review.append(end)
   if(state.final)$('notice').textContent=''
  }else if(parts.every(p=>p.locked))$('notice').textContent='Lengkapkan semakan '+(paper.manual||'E dan F')+' untuk menyimpan keputusan.'
 }
-$('restart').onclick=()=>{
+$('restart').onclick=async()=>{
  if(confirm('Padam semua jawapan kertas ini dan mula semula? Markah terbaik kekal.')){
+  if(cloud){cloud.save({page:0,parts:sections.map(s=>({answers:s.boxes.map(()=>''),marks:[],locked:false}))});if(!(await cloud.flush()))return}
   storage.removeItem(key);localStorage.removeItem(summaryKey);location.reload()
  }
 }
-draw()
+if(cloud){
+ const feedback=document.createElement('div');document.querySelector('.stats').after(feedback);window.showTeacherFeedback?.(id,feedback);
+ const info=document.createElement('p');info.setAttribute('role','status');document.querySelector('.stats').after(info);cloud.listen(t=>info.textContent=t);info.textContent='Memuatkan jawapan…'
+ $('restart').disabled=$('prev').disabled=$('next').disabled=$('submit').disabled=true
+ cloud.ready.then(data=>{if(data.draft){state=data.draft;parts=state.parts}draw();initialising=false; $('restart').disabled=$('submit').disabled=false;info.textContent='✓ Jawapan akaun tersedia';if(!data.draft&&state.done)cloud.save(state)}).catch(()=>info.textContent='Gagal memuatkan jawapan. Muat semula halaman.')
+}else{draw();initialising=false}
 })()
 
 
