@@ -33,6 +33,7 @@
    }
   }catch{note.textContent='Tidak disimpan. Semak sambungan dan profil.'}
   setTimeout(()=>note.remove(),4000)
+  return note.textContent.startsWith("✓")
  }
  if(!root)return
  const el=id=>document.getElementById(id)
@@ -41,6 +42,15 @@
   if(sessionStorage.getItem(key))sessionStorage.setItem('quiz-alias',name)
   else sessionStorage.removeItem('quiz-alias')
   window.levelCards?.(list)
+  for(const status of document.querySelectorAll('[data-paper]')){
+   const id=status.dataset.paper
+   const who=active&&sessionStorage.getItem(key)?'student:'+name:'guest'
+   const current=JSON.parse(localStorage.getItem('paper-summary:'+who+':'+id)||'null')
+   if(current&&!current.final&&who!=='guest'&&!sessionStorage.getItem('quiz-drafts:paper:'+who+':'+id))current.done=0
+   const best=list.find(r=>r.exercise===id)?.best
+   status.textContent=(current?.final?'✓ Selesai · '+current.percent+'%':current?.done?Math.round(current.done*100/(current.spaces||31))+'% diisi · '+(current.percent==null?'Dalam proses':'Simpan keputusan'):best!=null?'✓ Selesai':'Belum mula')+(best!=null?' · Terbaik '+best+'%':'')
+   if(current?.done)status.parentElement.nextElementSibling.textContent=current.final?'Semak':'Sambung'
+  }
   const xp=list.reduce((sum,r)=>sum+Number(r.xp),0)
   const levels=[[0,'🪵 Wood'],[50,'⚙️ Iron'],[150,'🥇 Gold'],[300,'💎 Emerald']]
   const n=levels.filter(([v])=>xp>=v).length
@@ -103,4 +113,5 @@ window.offerSave=(container,pct)=>{
  b.onclick=()=>{b.disabled=true;window.recordQuiz(pct)}
  container.append(b)
 }
+
 
