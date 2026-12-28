@@ -1,0 +1,41 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f8fafc;color:#14223b;font:17px/1.6 "Segoe UI",sans-serif}
+main{max-width:760px;margin:auto;padding:28px 16px 80px}
+a,b,label{color:#1d4eb1;font-weight:700}
+h1,h2{line-height:1.25;margin:16px 0}
+h1{letter-spacing:-1px}
+section{background:white;border:1px solid #dfe7f2;border-radius:18px;box-shadow:0 6px 20px #1735650a;padding:clamp(16px,4vw,30px);margin-top:20px}
+select,button{font:inherit;color:inherit;background:white;max-width:100%;border:1px solid #bdcde5;border-radius:10px;padding:10px 14px;cursor:pointer}
+select{display:block;width:100%;margin-top:5px}
+button{margin:5px 6px 5px 0;font-weight:600;color:#1d4eb1}
+button:hover:not(:disabled),button:focus-visible{background:#eff6ff;outline:2px solid #2563eb;color:#153986}
+button:disabled{cursor:default;opacity:.45}
+.primary{background:#2563eb;color:white;border-color:#2563eb}
+.choice{white-space:pre-line;width:100%;text-align:left;font-weight:400;color:inherit;padding:16px}
+.choice:disabled{opacity:1}
+.choice::first-line{color:#1d4eb1;font-weight:bold}
+.good,.answer{background:#e6f8ef!important;border-color:#38a579;color:#10553e!important;opacity:1!important}
+.note,[role=status]:not(:empty){padding:14px;background:#fff6dc;border-radius:10px;margin:12px 0}
+.scene{font-size:42px;text-align:center;background:#edf5ff;border-radius:12px;padding:10px}
+.line{background:#edf5ff;padding:16px;min-height:75px;border-radius:12px;font-weight:600;font-size:20px;margin:12px 0}
+progress{width:100%;accent-color:#2563eb;height:10px}
+summary{cursor:pointer;color:#1d4eb1;font-weight:600}
+
+.stimulus{display:block;width:100%;max-height:380px;object-fit:contain;margin:20px auto}
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:linear-gradient(#93b7ea,#93b7ea) center/2px 80% no-repeat,linear-gradient(#93b7ea,#93b7ea) center/60% 2px no-repeat;text-align:center}
+.map strong{grid-column:1/-1;grid-row:2;background:#194cae;color:white;border-radius:24px;padding:8px 16px;justify-self:center}
+.map div{display:grid;align-items:center;border:1px dashed #87a8d5;border-radius:12px;background:#f3f7ff;padding:12px;min-height:66px;font-size:16px;overflow-wrap:anywhere}
+.map .open{background:#e2f7f0;border:1px solid #65baa9}
+.reveal{text-align:center;margin-top:10px}
+textarea{font:inherit;width:100%;resize:vertical;padding:12px;border:1px solid #94abd1;border-radius:10px}
+.review{overflow-wrap:anywhere}
+mark{background:#ffeb8b}
+.tick{display:block;padding:8px 0;color:inherit;font-weight:400}
+.tick input{width:18px;height:18px}
+
+.tools button,.tools button:hover:not(:disabled){background:#dff3ff;border-color:#98d4f5;color:#08527b;margin-top:16px}
+.scene.pair{font-size:20px;padding:18px}
+.hold,.sample{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.hold{touch-action:none;background:#ecf7ff;margin-top:20px}
+.sample{position:fixed;top:6vh;left:50%;transform:translateX(-50%);width:min(92vw,640px);padding:22px;background:white;border:2px solid #94bdea;border-radius:16px;box-shadow:0 10px 42px #14223b38;white-space:pre-line;z-index:10;pointer-events:none;font-size:clamp(14px,2.4vw,19px);line-height:1.45}
+.sample:before{content:"Contoh karangan";display:block;font-weight:bold;color:#1d4eb1;margin-bottom:10px}

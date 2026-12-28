@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membina Ayat · Darjah 3</title><link rel="stylesheet" href="praktis.css">
+<body><main>
+<a href="index.html#darjah3">← Darjah 3</a> &nbsp; / &nbsp; Bahasa Melayu
+<h1>Membina Ayat</h1>
+<label>Latihan <select id="menu"></select></label>
+<section id="panel"></section>
+</main><script>
+const panel=document.querySelector('#panel'), menu=document.querySelector('#menu')
+let i=0
+function shuffle(a){
+ a=[...a]
+ for(let j=a.length-1;j>0;j--){
+  const k=Math.floor(Math.random()*(j+1))
+  ;[a[j],a[k]]=[a[k],a[j]]
+ }
+ return a
+}
+function button(parent,label,action,cls=''){
+ const b=document.createElement('button')
+ b.textContent=label
+ b.className=cls
+ b.onclick=action
+ parent.append(b)
+ return b
+}
+function next(){
+ button(panel,i+1<set.length?'Seterusnya →':'Selesai ✓',()=>{
+  if(++i<set.length)show()
+  else{
+   panel.innerHTML='<h2>Syabas! 🌟</h2><p>Kamu sudah selesai latihan ini. Berehat sebentar atau pilih latihan lain.</p>'
+   button(panel,'Ulang latihan',start)
+   if(menu.selectedIndex+1<menu.length)button(panel,'Latihan seterusnya →',()=>{menu.selectedIndex++;start()},'primary')
+  }
+  window.scrollTo(0,0)
+ },'primary').focus({preventScroll:true})
+}
+// Each row contains a visual cue, a sentence and, for gap exercises, the choices.
+const groups=[
+['Kata kerja',[
+ ['👧 📺','Aina ___ televisyen.','menonton|mengangkat|memakai','Aina melihat rancangan kartun.'],
+ ['👦 📦','Abang ___ kotak ke dalam rumah.','mengangkat|menonton|ketawa','Abang membawa kotak dengan kedua-dua tangannya.'],
+ ['🏃 🏃 🌳','Dua orang rakan ___ di padang.','berlari|membaca|memasak','Kaki mereka bergerak pantas.']]],
+['Susun perkataan',[
+ ['🔑 🚪','Azlan|mengambil|kunci|pintu'],
+ ['🦺','Natrah|sedang|memakai|jaket|keselamatan'],
+ ['🔐 🏠','Alif|membeli|mangga|untuk|mengunci|pintu rumah']]],
+['Kata majmuk',[
+ ['👴 📰','Datuk membaca berita dalam ___.','surat khabar|jalan raya|ibu bapa','Cari bahan bacaan yang memuatkan berita.'],
+ ['📖 🐇 🐢','Kisah Arnab dan Kura-kura ada dalam ___ ini.','buku cerita|jalan raya|meja makan','Cari bahan bacaan yang mengandungi kisah haiwan.'],
+ ['🚗 🚦','Banyak kereta melalui ___ itu.','jalan raya|surat khabar|bilik tidur','Di manakah kereta bergerak?']]],
+['Kata ganda separa',[
+ ['🐑 🐑','Pak Ali menternak kambing ___ di ladangnya.','bebiri|jejari|lelangit','Haiwan ini berbulu tebal.'],
+ ['🚲','Beberapa batang ___ roda basikal itu bengkok.','jejari|bebiri|lelangit','Batang besi halus ini kelihatan seperti jari.'],
+ ['👄','Lidah saya menyentuh ___ di bahagian atas mulut.','lelangit|jejari|bebiri','Namanya hampir sama dengan langit.']]],
+['Frasa dan gambar',[
+ ['🏃‍♀️ 🏃 🌳','Ayah dan kakak|bersenam|di taman permainan'],
+ ['👦 🪥 🦷','Amin|menggosok gigi|untuk|mencegah kerosakan gigi'],
+ ['👨‍👩‍👧 🥗','Kami|makan|makanan berkhasiat|supaya badan sihat']]],
+['Panjangkan ayat',[
+ ['🚪 🔑 🏸','Amir|mengunci pintu|sebelum|keluar bermain badminton'],
+ ['🪣 💧 🦟','Ibu|membuang air yang bertakung|untuk|menghalang pembiakan nyamuk'],
+ ['💡 🏠','Mira|memadamkan lampu|untuk|menjimatkan elektrik']]],
+['Seni dan budaya',[
+ ['👦 🪁','Hakim dan ayah|bermain wau bulan|di padang'],
+ ['🎨 🌺','Kakak|belajar|mencanting batik|di bengkel'],
+ ['🏫 💃','Kami|menyaksikan|tarian tradisional|di dewan sekolah']]]
+]
+groups.push(['Ayat majmuk · Gabungkan ayat',[
+ ['Yusuf membaca buku.<br>Aisha membaca buku.','Yusuf ___ Aisha membaca buku.','dan|kerana|sambil','Kedua-duanya melakukan perkara yang sama.'],
+ ['Ali membawa payung.<br>Hari hujan.','Ali membawa payung ___ hari hujan.','kerana|sambil|supaya','Mengapakah Ali membawa payung? Cari kata yang menunjukkan sebab.'],
+ ['Siti mahu bermain di luar.<br>Hari sudah gelap.','Siti mahu bermain di luar ___ hari sudah gelap.','tetapi|supaya|sambil','Hari yang gelap menghalang rancangan Siti. Cari kata yang menunjukkan pertentangan.']
+]])
+function show(){
+ const join=menu.selectedIndex===7
+ const [cue,s,choices,hint]=set[i]
+ panel.innerHTML=`<b>Ayat ${i+1} daripada 3</b><progress value="${i}" max="3"></progress>
+ <h2>${join?'Gabungkan dua ayat dengan kata hubung yang sesuai.':choices?'Lengkapkan ayat.':'Susun kad menjadi ayat.'}</h2>
+ <div class="scene ${join?'pair':''}">${cue}</div>
+ <div class="line" aria-live="polite"></div><div class="bank"></div>
+ <div class="tools"></div><div role="status"></div>`
+ const [line,bank,tools,msg]=panel.querySelectorAll('.line,.bank,.tools,[role=status]')
+ function done(sentence){
+  line.textContent=sentence
+  line.classList.add('answer')
+  bank.replaceChildren()
+  tools.replaceChildren()
+  panel.querySelector('progress').value=i+1
+  msg.textContent='Bagus! Cuba baca ayat ini dengan kuat.'
+  next()
+ }
+ if(choices){
+  line.textContent=s
+  const words=choices.split('|')
+  for(const w of shuffle(words)){
+   const b=button(bank,w,()=>{
+    if(w===words[0])done(s.replace('___',w))
+    else{b.disabled=true;msg.textContent='Cuba lagi. '+hint}
+   })
+  }
+  button(tools,'Petunjuk',()=>msg.textContent=hint)
+  return
+ }
+ const words=s.split('|'),used=[]
+ let order=shuffle(words)
+ if(order.join('|')===s)order.reverse()
+ line.textContent='Siapa? → Buat apa?'
+ function help(){msg.textContent='Pilih “'+words[used.length]+'” dahulu.'}
+ for(const w of order){
+  const b=button(bank,w,()=>{
+   if(w!==words[used.length]){
+    msg.textContent=used.length?'Hampir! Cuba kad lain atau tekan Petunjuk.':'Cari orang yang melakukan perbuatan itu.'
+    return
+   }
+   used.push(w)
+   b.disabled=true
+   line.textContent=used.join(' ')
+   msg.textContent='Teruskan!'
+   if(used.length===words.length)done(line.textContent+'.')
+  })
+ }
+ button(tools,'Petunjuk',help)
+}
+
+let set
+groups.forEach(([label],j)=>menu.add(new Option((j+1)+' · '+label,j)))
+function start(){i=0;set=groups[menu.selectedIndex][1];show()}
+menu.onchange=start
+start()
+</script></body></html>

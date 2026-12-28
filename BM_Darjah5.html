@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praktis Karangan · Darjah 5</title><link rel="stylesheet" href="praktis.css">
+<body><main>
+<a href="index.html#darjah5">← Darjah 5</a> &nbsp; / &nbsp; Bahasa Melayu
+<h1>Praktis Karangan</h1>
+<label>Latihan <select id="menu"></select></label>
+<section id="panel"></section>
+</main><script src="penulisan.js"></script><script>
+const panel=document.querySelector('#panel'), menu=document.querySelector('#menu')
+let i=0
+function shuffle(a){
+ a=[...a]
+ for(let j=a.length-1;j>0;j--){
+  const k=Math.floor(Math.random()*(j+1))
+  ;[a[j],a[k]]=[a[k],a[j]]
+ }
+ return a
+}
+function button(parent,label,action,cls=''){
+ const b=document.createElement('button')
+ b.textContent=label
+ b.className=cls
+ b.onclick=action
+ parent.append(b)
+ return b
+}
+function next(){
+ button(panel,i+1<set.length?'Seterusnya →':'Selesai ✓',()=>{
+  if(++i<set.length)show()
+  else{
+   panel.innerHTML='<h2>Syabas! 🌟</h2><p>Kamu sudah selesai latihan ini. Berehat sebentar atau pilih latihan lain.</p>'
+   button(panel,'Ulang latihan',start)
+   if(menu.selectedIndex+1<menu.length)button(panel,'Latihan seterusnya →',()=>{menu.selectedIndex++;start()},'primary')
+  }
+  window.scrollTo(0,0)
+ },'primary').focus({preventScroll:true})
+}
+// Each answer is paired with feedback. The model comes first before shuffling.
+const groups=[
+['Pendapat · Maksimum 30 patah perkataan',[
+ ['Wang saku hilang','Seorang murid Tahun Satu menangis kerana wang sakunya hilang. Dia belum makan. Apakah yang akan kamu lakukan?',
+ 'Saya akan menenangkannya dan membawanya berjumpa dengan guru bertugas. Saya juga akan membantunya mencari wang itu supaya dia dapat membeli makanan.','Kamu menyatakan tindakan dan tujuannya. Perkataan “supaya” menghubungkan kedua-duanya.',
+ 'Saya nampak seorang murid menangis di kantin. Wang sakunya hilang semasa dia berjalan ke kantin bersama rakannya. Dia berasa sangat sedih.','Kamu sudah mengenal pasti masalahnya. Tambahkan tindakan kamu untuk membantu murid itu.',
+ 'Saya akan menasihatinya supaya menyimpan wang di dalam dompet. Saya juga akan menunjukkan dompet baharu saya yang mempunyai zip.','Nasihat itu berguna untuk masa hadapan. Bagaimanakah kamu boleh membantunya sekarang?'],
+ ['Cuti sekolah','Rosie mahu membaca buku semasa cuti. Bagaimanakah kamu akan memanfaatkan masa lapang semasa cuti sekolah?',
+ 'Saya akan belajar memasak bersama ibu supaya saya lebih berdikari. Pada waktu petang, saya akan bermain badminton dengan jiran untuk menjaga kesihatan.','Dua aktiviti diberikan. Setiap aktiviti disertai sebab yang jelas.',
+ 'Cuti sekolah akan bermula pada hari Sabtu. Saya sangat gembira kerana cuti kali ini panjang. Kawan-kawan saya juga berasa gembira.','Perasaan kamu jelas. Apakah aktiviti yang akan kamu lakukan?',
+ 'Saya akan mengisi masa lapang dengan aktiviti yang berfaedah. Masa lapang sangat berharga dan kita harus menggunakannya dengan baik.','Berikan contoh khusus. Apakah kemahiran baharu yang ingin kamu pelajari?'],
+ ['Selepas ceramah','Selepas ceramah tentang kesihatan emosi, rakan kamu memberitahu kamu bahawa dia sering bersedih. Bagaimanakah kamu boleh menyokongnya?',
+ 'Saya akan mendengar luahannya tanpa menghakimi dirinya. Jika dia mahu, saya akan menemaninya berjumpa dengan guru kaunseling supaya dia mendapat sokongan.','Kedua-dua tindakan menunjukkan cara kamu menyokong rakan itu.',
+ 'Ceramah itu diadakan di dewan sekolah dari pukul sembilan hingga pukul sebelas pagi. Semua murid Tahun Lima hadir untuk mendengar ceramah tersebut.','Masa dan tempat menerangkan ceramah. Soalan meminta tindakan kamu selepas ceramah.',
+ 'Saya berharap agar rakan saya kembali ceria. Saya amat menyayanginya kerana kami sudah berkawan sejak Tahun Satu lagi.','Kamu mengambil berat tentang rakan kamu. Berikan satu contoh perkara yang boleh kamu lakukan untuknya.']]],
+['Bahagian C · Satu perenggan, maksimum 50 patah perkataan',[
+ ['Hari sukan','Murid menyertai acara lari berganti-ganti. Pada pendapat kamu, apakah faedah bersukan?',
+ 'Pada pendapat saya, bersukan dapat meningkatkan stamina kerana kita kerap berlatih. Selain itu, acara lari berganti-ganti mengajar kita bekerjasama. Contohnya, pelari perlu menyesuaikan kelajuan supaya dapat menyerahkan baton dengan lancar.','Stamina dan kerjasama ialah dua faedah. Contoh penyerahan baton menunjukkan cara pelari bekerjasama.',
+ 'Pada hari Selasa, kami berkumpul di padang sekolah. Selepas bersenam, kami menyertai acara lari berganti-ganti. Ibu bapa bersorak apabila pelari terakhir menghampiri garisan penamat. Akhirnya, pasukan kami mendapat tempat kedua.','Urutan acara ini sesuai untuk cerita. Untuk menjawab “faedah”, terangkan apa yang kamu pelajari semasa berlari bersama-sama.',
+ 'Bersukan memang baik untuk kita. Banyak faedah yang kita peroleh apabila kita bersukan. Oleh itu, semua murid patut bersukan kerana sukan ialah aktiviti yang sangat berfaedah.','Idea yang sama diulang. Namakan perubahan yang kamu rasai selepas berlatih.'],
+ ['Keluarga bahagia','Sebuah keluarga makan bersama, berkelah dan saling memujuk ketika sedih. Bagaimanakah kita dapat membentuk keluarga bahagia?',
+ 'Kita boleh meluangkan masa bersama keluarga dengan berkelah pada hujung minggu. Semasa makan malam pula, kita boleh berkongsi cerita. Apabila adik bersedih, kita boleh mendengar luahannya supaya dia berasa disayangi.','Setiap cara disertai contoh. Ayat terakhir juga menjelaskan kesan tindakan kita terhadap adik.',
+ 'Saya belajar bersungguh-sungguh supaya ibu bapa bangga dengan saya. Saya membuat latihan Matematik setiap hari. Saya juga membaca buku rujukan dan menyiapkan semua tugasan sebelum tidur.','Membanggakan ibu bapa ialah satu idea. Ayat seterusnya beralih kepada cara belajar. Cuba tambah aktiviti bersama keluarga.',
+ 'Keluarga saya terdiri daripada empat orang. Ayah saya seorang guru manakala ibu saya seorang jururawat. Adik saya berumur tujuh tahun. Kami tinggal di sebuah rumah berhampiran taman permainan.','Kamu memperkenalkan ahli keluarga. Perkataan “bagaimanakah” meminta contoh tindakan mereka.'],
+ ['Sains dan teknologi','Kapal terbang, telefon dan komputer riba digunakan dalam kehidupan harian. Apakah kebaikan ciptaan ini?',
+ 'Kapal terbang memendekkan masa perjalanan ke tempat yang jauh. Selain itu, telefon membolehkan kita bertanya khabar saudara di luar negara. Dengan menggunakan komputer riba pula, kita dapat mencari maklumat untuk menyiapkan tugasan sekolah.','Setiap ciptaan dipadankan dengan kegunaan yang membantu manusia.',
+ 'Kapal terbang mempunyai sayap yang panjang. Telefon ibu pula berwarna biru dan mempunyai dua kamera. Komputer riba kakak mempunyai papan kekunci berwarna hitam dan skrin yang besar.','Kamu menerangkan rupa setiap ciptaan. Fikirkan tugas yang menjadi lebih mudah dengan adanya ciptaan itu.',
+ 'Saya ingin menjadi juruterbang apabila dewasa. Saya suka melihat kapal terbang berlepas. Saya juga gemar melukis kapal terbang dan mengumpulkan gambar pelbagai jenis kapal terbang di dalam album.','Cita-cita ialah topik lain. Bagaimanakah penumpang mendapat manfaat daripada kapal terbang?'],
+ ['Gotong-royong','Jiran menyapu daun dan membersihkan longkang di taman perumahan. Apakah faedah bergotong-royong?',
+ 'Gotong-royong menjadikan taman permainan lebih bersih dan selesa. Kerja yang berat juga menjadi ringan apabila jiran membahagikan tugas. Selain itu, hubungan sesama jiran semakin erat kerana mereka berpeluang berbual sambil bekerja.','Kebersihan, kerja yang lebih ringan dan hubungan yang erat ialah hasil kegiatan tersebut.',
+ 'Pada pukul lapan pagi, kami berkumpul di taman permainan. Saya menyapu daun kering manakala abang membersihkan longkang. Ayah pula mencantas dahan pokok. Selepas itu, kami menikmati hidangan yang disediakan oleh ibu.','Kamu menceritakan tugas setiap orang. Sambung idea itu dengan hasilnya, seperti “Taman menjadi lebih bersih.”',
+ 'Sebelum bergotong-royong, kita perlu menyediakan penyapu, beg sampah dan sarung tangan. Ketua kumpulan perlu menyenaraikan tugas dan menetapkan masa untuk semua penduduk berkumpul di taman.','Ini ialah langkah persediaan. Apakah kebaikan yang diperoleh selepas bekerja bersama-sama?']]],
+['Bahagian D · Karangan 50 hingga 80 patah perkataan',[
+ ['Selamat Hari Guru','Ceritakan pengalaman kamu semasa sambutan Hari Guru di sekolah dan cara kamu menghargai guru.',
+ `Pada 16 Mei, sekolah saya mengadakan sambutan Hari Guru di dewan. Saya menyembunyikan sekeping kad buatan sendiri di dalam beg.
+
+Selepas persembahan sajak, saya menyerahkan kad itu kepada Cikgu Aina. Di dalamnya, saya mengucapkan terima kasih kerana beliau sabar mengajar saya membaca.
+
+Cikgu Aina tersenyum lalu menunjukkan kad itu kepada rakan saya. Saya gembira kerana hadiah kecil itu menggembirakan hati beliau.`,'Kad itu menghubungkan permulaan, isi dan penutup. Kamu juga memberikan sebab khusus untuk berterima kasih.',
+ `Guru memainkan peranan penting dalam kehidupan murid. Setiap hari, guru datang ke sekolah untuk menyampaikan ilmu kepada kita. Guru juga menasihati kita supaya sentiasa berbudi bahasa.
+
+Kita hendaklah mendengar arahan guru dan menyiapkan kerja sekolah. Kita juga perlu memberi salam apabila bertemu dengan guru. Dengan cara ini, kita dapat menunjukkan rasa hormat kepada guru.`,'Isi tentang menghormati guru sesuai dengan tema. Namun, pembaca belum tahu apa yang berlaku semasa sambutan.',
+ `Esok sekolah saya akan mengadakan sambutan Hari Guru. Saya dan rakan-rakan telah menghias pentas dengan bunga kertas. Kami juga sudah berlatih menyanyikan sebuah lagu untuk guru.
+
+Malam ini, saya akan membungkus hadiah untuk guru kelas saya. Saya berharap agar semua persembahan berjalan lancar dan para guru berasa gembira apabila menerima hadiah daripada kami esok.`,'Persediaan diceritakan dengan baik. Soalan meminta pengalaman semasa majlis berlangsung.'],
+ ['Banjir di kampung','Hujan lebat menyebabkan banjir. Ceritakan perjalanan keluarga kamu dengan bot dan bantuan yang diterima di pusat pemindahan.',
+ `Hujan turun tanpa henti sejak malam tadi. Pagi itu, air mula memasuki ruang tamu rumah kami. Adik menggenggam tangan saya dengan erat.
+
+Pasukan penyelamat membawa kami ke pusat pemindahan dengan menaiki bot. Di sana, sukarelawan memberikan makanan dan selimut kepada kami. Seorang doktor turut memeriksa adik yang demam.
+
+Saya berasa lega apabila melihat adik tidur dengan nyenyak di sisi ibu.`,'Kedua-dua peristiwa diceritakan mengikut urutan. Keadaan adik pada akhir cerita menjelaskan perasaan lega kamu.',
+ `Hujan lebat menyebabkan kampung kami dilanda banjir. Saya melihat air semakin tinggi di halaman rumah. Tidak lama kemudian, sebuah bot tiba di hadapan rumah kami.
+
+Kami menaiki bot bersama jiran. Sepanjang perjalanan, saya melihat bumbung rumah dan pokok yang hampir tenggelam. Akhirnya, bot kami tiba di pusat pemindahan yang terletak di sebuah sekolah.`,'Perjalanan dengan bot sudah jelas. Tambahkan bantuan yang diterima selepas tiba di sekolah.',
+ `Semalam, sekolah kami mengadakan kutipan derma untuk mangsa banjir. Saya membawa beberapa helai selimut baharu manakala rakan saya membawa makanan dalam tin.
+
+Kami menyusun barang itu di dalam kotak mengikut jenisnya. Guru kelas menampal label pada setiap kotak. Kemudian, kami membantu guru mengangkat kotak ke dalam lori. Saya gembira kerana dapat membantu mangsa banjir.`,'Cerita ini menggunakan sudut pandangan penderma. Soalan meminta pengalaman keluarga kamu sebagai mangsa banjir.'],
+ ['Rakan baharu','Guru memperkenalkan seorang murid baharu. Ceritakan cara kamu membantunya pada hari pertama dan perubahan yang kamu lihat.',
+ `Pada pagi Isnin, Cikgu Lim memperkenalkan Sara kepada kami. Sara hanya menunduk sambil memegang tali begnya.
+
+Saya mengajaknya duduk di sebelah saya. Ketika waktu rehat, saya menunjukkan jalan ke kantin dan memperkenalkannya kepada rakan-rakan saya. Kami mendapati bahawa kami sama-sama gemar melukis kucing.
+
+Sebelum pulang, Sara tersenyum lalu mengajak saya melukis bersamanya esok. Saya gembira mendapat seorang sahabat baharu.`,'Perubahan Sara dapat dilihat melalui tindakannya. Pada mulanya dia menunduk, kemudian dia sendiri mengajak kamu melukis.',
+ `Pada hari Isnin, seorang murid baharu masuk ke kelas kami bersama guru kelas. Namanya Sara. Dia berasal dari Johor dan baru berpindah ke taman perumahan kami.
+
+Sara mempunyai dua orang abang dan seorang adik perempuan. Dia suka melukis dan membaca buku cerita. Apabila dewasa kelak, dia ingin menjadi seorang pelukis yang terkenal.`,'Pengenalan Sara terperinci. Pilih satu minatnya dan ceritakan cara kamu menggunakan minat itu untuk berkawan dengannya.',
+ `Pagi itu, guru memperkenalkan Sara kepada kelas kami. Saya mengajaknya duduk di sebelah saya dan meminjamkan sebatang pensel kepadanya. Saya juga menunjukkan jadual waktu kelas kami.
+
+Selepas itu, kami belajar Matematik. Cikgu mengajar kami cara melakukan operasi bahagi. Saya berjaya menjawab semua soalan dengan betul. Saya sangat gembira apabila cikgu memuji saya.`,'Permulaannya menepati soalan. Penutup beralih kepada pencapaian kamu. Apakah reaksi Sara selepas dibantu?']]]
+]
+function show(){
+ const [title,prompt,...pairs]=set[i]
+ panel.innerHTML=`<b>Soalan ${i+1} daripada ${set.length}</b><h2>${title}</h2>${picture(title)}<p>${prompt}</p>
+ <p class="line">Pilih contoh yang paling menepati kehendak soalan.</p>`
+ const buttons=[]
+ shuffle([0,2,4]).forEach((k,j)=>{
+  const sample=pairs[k]
+  const b=button(panel,'Contoh '+ 'ABC'[j]+' · '+sample.trim().split(/\s+/).length+' patah perkataan\n'+sample,()=>{
+   note.hidden=false
+   note.textContent=(k?'Cuba bandingkan lagi. ':'Tepat! ')+pairs[k+1]
+   b.disabled=true
+   if(!k){
+    b.classList.add('good')
+    buttons.forEach(x=>x.disabled=true)
+    panel.querySelectorAll('.note').forEach(n=>n.hidden=false)
+    next()
+   }
+   note.scrollIntoView({block:'nearest'})
+  },'choice')
+  buttons.push(b)
+  const note=document.createElement('div')
+  note.className='note'
+  note.setAttribute('role','status')
+  note.textContent=pairs[k+1]
+  note.hidden=true
+  panel.append(note)
+ })
+}
+
+let set
+groups.push(['Bahagian E · Taip karangan',topics],['Bahagian F · Tulis di atas kertas',topics])
+groups.forEach(([label],j)=>menu.add(new Option((j+1)+' · '+label,j)))
+function start(){if(menu.selectedIndex>=3){if(set!==topics)i=0;set=topics;writing(menu.selectedIndex===4);return}i=0;set=groups[menu.selectedIndex][1];show()}
+menu.onchange=start
+start()
+</script></body></html>
