@@ -1,3 +1,42 @@
+const newTopics = [
+ ['Pulang ke kampung','k_kampung.jpg','Rumah dan jalan di sebuah kampung.',
+ 'Ceritakan pengalaman kamu pulang ke kampung semasa cuti sekolah.',
+ ['Masa dan perjalanan — pulang bersama keluarga','Membantu datuk atau nenek melakukan kerja rumah','Aktiviti bersama sepupu — bermain atau bersiar-siar','Perasaan dan kenangan sebelum pulang'],
+ ['Pada cuti sekolah yang lalu, saya dan keluarga pulang ke kampung datuk di Perak. Kami tiba pada waktu tengah hari.',
+ 'Saya membantu nenek menyediakan makanan di dapur. Selepas makan, saya bermain badminton bersama sepupu di halaman rumah. Pada waktu petang, datuk membawa kami bersiar-siar di sekitar kampung. Kami menikmati udara yang segar.',
+ 'Saya berasa gembira kerana dapat meluangkan masa bersama keluarga. Saya berharap dapat kembali ke kampung pada cuti yang akan datang.']],
+ ['Kantin sekolah yang bersih','k_kantin.jpg','Meja dan bangku di kantin sekolah.',
+ 'Terangkan cara-cara menjaga kebersihan kantin sekolah.',
+ ['Buang sampah ke dalam tong sampah','Letakkan pinggan dan cawan di tempat yang disediakan','Pastikan meja dan lantai bersih','Bekerjasama dan menegur rakan dengan sopan'],
+ ['Kantin sekolah ialah tempat murid membeli makanan dan minuman. Kita perlu menjaga kebersihannya agar semua murid berasa selesa.',
+ 'Selepas makan, kita hendaklah membuang sampah ke dalam tong sampah. Pinggan dan cawan perlu diletakkan di tempat yang disediakan. Kita juga harus mengelap meja jika tertumpah makanan. Jika ternampak rakan membuang sampah, tegurlah dengan sopan.',
+ 'Kesimpulannya, kantin yang bersih dapat menjamin kesihatan semua warga sekolah. Marilah kita menjaga kebersihan kantin bersama-sama.']],
+ ['Membantu kucing terbiar','k_kucing.jpg','Seekor kucing di atas tanah.',
+ 'Ceritakan pengalaman kamu membantu seekor kucing terbiar.',
+ ['Tempat kamu menjumpai kucing','Keadaan kucing — lapar atau takut','Bantuan yang diberikan bersama orang dewasa','Perasaan dan pengajaran daripada pengalaman'],
+ ['Pada petang Ahad, saya ternampak seekor kucing kecil di tepi jalan berhampiran rumah. Kucing itu kelihatan lapar dan takut.',
+ 'Saya segera memberitahu ibu. Kami menyediakan air bersih dan makanan kucing. Ibu menghubungi sebuah pusat perlindungan haiwan untuk mendapatkan bantuan. Sementara menunggu, saya menyediakan sebuah kotak bersih di tempat yang teduh.',
+ 'Saya berasa lega apabila kucing itu mendapat bantuan. Pengalaman ini mengajar saya supaya menyayangi haiwan dan bertindak dengan bertanggungjawab.']],
+ ['Program menanam pokok','k_menanam_pokok.jpg','Murid bekerjasama menanam anak pokok.',
+ 'Ceritakan pengalaman kamu menyertai program menanam pokok di sekolah.',
+ ['Berkumpul dan mendengar taklimat guru','Membahagikan tugas — menggali lubang dan menanam','Menyiram serta menjaga anak pokok','Faedah pokok dan perasaan selepas program'],
+ ['Pada hari Jumaat, sekolah saya mengadakan program menanam pokok. Kami berkumpul di padang untuk mendengar taklimat daripada guru.',
+ 'Saya dan rakan-rakan bekerjasama menggali lubang di kawasan yang ditetapkan. Kami memasukkan anak pokok ke dalam lubang lalu menutup akarnya dengan tanah. Selepas itu, kami menyiram pokok dan membuat jadual penjagaan.',
+ 'Saya berasa bangga dapat menyertai program ini. Pokok dapat mencantikkan kawasan sekolah dan memberikan udara yang segar kepada kita.']],
+ ['Sambutan Hari Kebangsaan','k_merdeka.jpg','Majlis menaikkan Jalur Gemilang.',
+ 'Ceritakan pengalaman kamu menyertai sambutan Hari Kebangsaan.',
+ ['Masa, tempat dan suasana majlis','Menyanyikan lagu Negaraku dan mengibarkan Jalur Gemilang','Persembahan atau aktiviti patriotik','Semangat cinta akan negara']],
+ ['Berkelah di pantai','k_pantai.jpg','Pantai berpasir dan laut biru.',
+ 'Ceritakan pengalaman kamu berkelah di pantai bersama keluarga.',
+ ['Persediaan bekalan dan perjalanan','Aktiviti bersama keluarga di pantai','Menjaga keselamatan dan kebersihan','Kenangan serta perasaan ketika pulang']],
+ ['Lawatan ke pasar malam','k_pasar_malam.jpg','Gerbang pasar malam yang diterangi lampu.',
+ 'Ceritakan pengalaman kamu mengunjungi pasar malam.',
+ ['Masa lawatan dan teman kamu','Suasana gerai serta makanan yang dijual','Membeli barang dengan berhemah','Perkara menarik dan perasaan kamu']],
+ ['Kelas yang ceria','k_kelas.jpg','Bilik darjah yang kemas dan berwarna-warni.',
+ 'Terangkan cara-cara mewujudkan kelas yang bersih, kemas dan ceria.',
+ ['Menyusun meja dan kerusi','Melaksanakan jadual tugas harian','Menghias kelas dengan hasil kerja murid','Bekerjasama dan menjaga kemudahan kelas']]
+]
+
 const topics = [
  ['Selamat Hari Guru','hari_guru.JPG','Murid dan guru di bawah sepanduk Hari Guru.',
   'Ceritakan pengalaman kamu semasa sambutan Hari Guru dan cara kamu menghargai guru.',
@@ -30,11 +69,12 @@ const extraTopics = [
   'Ceritakan cara keluarga kamu membersihkan rumah selepas banjir.',
   ['Bagaimanakah keadaan rumah apabila air surut?','Siapakah yang datang membantu?','Bagaimanakah ahli keluarga membahagikan tugas?','Apakah perasaan kamu setelah rumah kembali bersih?']]
 ]
-function addExample(area,text){
- const hold=button(area,'Tekan dan tahan untuk melihat contoh karangan',()=>{},'hold')
+function addExample(area,text,label='Contoh karangan'){
+ const hold=button(area,'Tekan dan tahan · '+label,()=>{},'hold')
  const sample=document.createElement('aside')
  sample.hidden=true
  sample.className='sample'
+ sample.dataset.label=label
  sample.textContent=text
  area.append(sample)
  let timer
@@ -71,7 +111,7 @@ window.addEventListener('blur',hideExamples)
 window.addEventListener('pagehide',hideExamples)
 document.addEventListener('visibilitychange',hideExamples)
 function picture(title){
- const topic=topics.concat(extraTopics).find(t=>t[0]===title)
+ const topic=topics.concat(extraTopics,newTopics).find(t=>t[0]===title)
  return topic ? '<img class="stimulus" src="' + (topic[1].startsWith('k_')?'images/':'image%20BM/') + topic[1]+'" alt="'+topic[2]+'">' : ''
 }
 const checks=[
@@ -117,17 +157,17 @@ function review(value,box){
  box.append(preview,list)
 }
 const drafts=new Map()
-function writing(paper){
+function writing(paper,seriesG=false){
  panel.innerHTML='<label>Pilih tajuk<select id="tajuk"></select></label><div id="task"></div>'
  const select=panel.querySelector('select'),task=panel.querySelector('#task')
- const available=paper?topics:topics.concat(extraTopics)
+ const available=seriesG?newTopics:paper?topics:topics.concat(extraTopics)
  if(i>=available.length)i=0
  available.forEach(([title],j)=>select.add(new Option(title,j)))
  select.selectedIndex=i
  function loadTopic(){
   i=select.selectedIndex
   const [title,,,prompt,hints,example]=available[i]
-  const story=i===0||i>=topics.length
+  const story=seriesG||i===0||i>=topics.length
   task.innerHTML=picture(title)+'<h2>'+prompt+'</h2><p>'+
    (story?'Tulis karangan antara 50 hingga 80 patah perkataan.':'Tulis satu perenggan yang tidak melebihi 50 patah perkataan.')+
    '</p><h3>Peta minda</h3><div class="map"><strong>'+title+'</strong></div><div class="reveal"></div>'
@@ -165,10 +205,14 @@ function writing(paper){
    return
   }
   area.innerHTML='<h3><label for="essay">Karangan saya</label></h3><textarea lang="ms" spellcheck="true" id="essay" rows="9" placeholder="Taip karangan kamu di sini…"></textarea><b role="status"></b><br><small></small><h3>Semakan asas</h3><p>Warna kuning menandakan bahagian yang boleh kamu semak. Hanya beberapa kesalahan lazim dapat dikesan. Minta orang dewasa menyemak isi dan susunan ayat juga.</p><div class="review"></div>'
-  if(example)addExample(area,example)
+  if(Array.isArray(example)){
+   const heading=document.createElement('h3');heading.textContent='Contoh karangan';area.append(heading)
+   example.forEach((text,j)=>addExample(area,text,['Pendahuluan','Isi','Kesimpulan'][j]))
+  }else if(example)addExample(area,example)
   const input=area.querySelector('textarea'),count=area.querySelector('b'),saved=area.querySelector('small')
   const topicIndex=i
-  const cloud=window.cloudWriting?.('BM_Darjah5_E_'+(topicIndex+1))
+  const taskId='BM_Darjah5_'+(seriesG?'G':'E')+'_'+(topicIndex+1)
+  const cloud=window.cloudWriting?.(taskId)
   const signed=!!sessionStorage.getItem('quiz-ticket')
   const storage=signed?sessionStorage:localStorage
   const key=(signed?'quiz-drafts:':'bm5:draf:')+title
@@ -192,14 +236,14 @@ function writing(paper){
   const finish=button(area,'Tandakan selesai',async()=>{
    finish.disabled=true
    if(cloud&&!(await cloud.save({text:input.value},true))){finish.disabled=false;return}
-   levels.complete(3,topicIndex,null)
+   levels.complete(seriesG?5:3,topicIndex,null)
    finish.disabled=true;finish.textContent='✓ Selesai'
   })
   finish.disabled=!input.value.trim()
   input.oninput=()=>{update();cloud?.save({text:input.value});finish.disabled=!input.value.trim()}
   update()
   if(cloud){
-   window.showTeacherFeedback?.('BM_Darjah5_E_'+(topicIndex+1),area)
+   window.showTeacherFeedback?.(taskId,area)
    cloud.listen(t=>saved.textContent=t)
    input.disabled=finish.disabled=true
    saved.textContent='Memuatkan draf…'

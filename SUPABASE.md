@@ -64,3 +64,5 @@ Replace NEW_PAPER_ID with the real filename stem before running. Confirm the SQL
 ## Admin metrics and feedback
 
 Registered is the number of current nickname accounts. Active now is distinct browser IDs seen in the previous five minutes. Today and seven-day visitors use the Malaysia calendar. The student list shows best stored section/module scores, not every historical attempt. Teacher feedback mark is separate from XP and best quiz score. Review is linked to the revision that was inspected, and the admin list flags later changes. Student original drafts and submitted versions can remain available after review.
+
+Bahagian G in BM_Darjah5 uses task IDs BM_Darjah5_G_1 through _8 in both score and writing RPCs. Preserve the topic order in penulisan.js.

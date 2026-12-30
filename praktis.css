@@ -38,9 +38,11 @@ mark{background:#ffeb8b}
 .hold,.sample{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .hold{touch-action:none;background:#ecf7ff;margin-top:20px}
 .sample{position:fixed;top:6vh;left:50%;transform:translateX(-50%);width:min(92vw,640px);padding:22px;background:white;border:2px solid #94bdea;border-radius:16px;box-shadow:0 10px 42px #14223b38;white-space:pre-line;z-index:10;pointer-events:none;font-size:clamp(14px,2.4vw,19px);line-height:1.45}
-.sample:before{content:"Contoh karangan";display:block;font-weight:bold;color:#1d4eb1;margin-bottom:10px}
+.sample:before{content:attr(data-label);display:block;font-weight:bold;color:#1d4eb1;margin-bottom:10px}
 
 #live{background:#133765;color:white;padding:15px 18px;border-radius:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 #live b{color:#b5f5df} #live progress{width:100%;margin:0;accent-color:#22c99a}
 #restart{font-size:15px;margin-top:10px}
 .line button{background:#e0f2ff}
+
+.hold{margin-right:8px}

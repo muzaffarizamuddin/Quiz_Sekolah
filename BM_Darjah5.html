@@ -5,7 +5,7 @@
 <a href="index.html#darjah5">← Darjah 5</a> &nbsp; / &nbsp; Bahasa Melayu
 <h1>Praktis Karangan</h1>
 <div id="live" aria-live="polite"></div><button id="restart">Mula semula sesi</button>
-<p>Markah berdasarkan percubaan pertama. Karangan E dan F dikira sebagai latihan selesai sahaja.</p><script src="levels.js"></script>
+<p>Markah berdasarkan percubaan pertama. Karangan E, F dan G dikira sebagai latihan selesai sahaja.</p><script src="levels.js"></script>
 <label>Latihan <select id="menu"></select></label>
 <section id="panel"></section>
 </main><script src="supabase.min.js"></script><script src="family.js"></script><script src="penulisan.js"></script><script>
@@ -140,9 +140,9 @@ function show(){
 }
 
 let set
-groups.push(['Bahagian E · Taip karangan',topics],['Bahagian F · Tulis di atas kertas',topics])
+groups.push(['Bahagian E · Taip karangan',topics],['Bahagian F · Tulis di atas kertas',topics],['Bahagian G · Karangan bergambar 2',newTopics])
 groups.forEach(([label],j)=>menu.add(new Option((j+1)+' · '+label,j)))
-function start(){if(menu.selectedIndex>=3){i=levels.next(menu.selectedIndex);set=topics;writing(menu.selectedIndex===4);return}i=levels.next(menu.selectedIndex);set=groups[menu.selectedIndex][1];show()}
+function start(){if(menu.selectedIndex>=3){i=levels.next(menu.selectedIndex);set=topics;writing(menu.selectedIndex===4,menu.selectedIndex===5);return}i=levels.next(menu.selectedIndex);set=groups[menu.selectedIndex][1];show()}
 menu.selectedIndex=Math.max(0,groups.findIndex(([,rows],g)=>Array.from({length:g===3?8:rows.length}).some((_,j)=>!levels.data[g+'-'+j]?.done)))
 menu.onchange=start
 start()
