@@ -1,5 +1,5 @@
 (()=>{
- const sizes={BM_Darjah3:[3,3,3,3,3,3,3,3],BM_Darjah3_Ujian:[8],BM_Darjah5:[3,4,3,8,3,8]}
+ const sizes={BM_Darjah3:[3,3,3,3,3,3,3,3],BM_Darjah3_Ujian:[8],BM_Darjah5:[3,4,3,8,3,8],BM_Darjah5_Karangan2:[8]}
  const page=location.pathname.split('/').pop().split('.')[0]
  const owner=()=>sessionStorage.getItem('quiz-ticket')?'student:'+sessionStorage.getItem('quiz-alias'):'guest'
  const key=id=>'levels-v1:'+owner()+':'+id
@@ -21,10 +21,10 @@
    const data=read(id)
    // Completed sections from another device have a percentage, not individual answers.
    if(!localStorage.getItem(key(id)+":restart"))sections.forEach((n,g)=>{
-    const writing=id==='BM_Darjah5'&&g>=3
+    const writing=id==='BM_Darjah5_Karangan2'||(id==='BM_Darjah5'&&g>=3)
     if(!writing&&Object.keys(data).some(k=>k.startsWith(g+'-')))return
     for(let j=0;j<n;j++){
-     const task=id+(id.endsWith('Ujian')?'':writing?(g===3?'_E_':g===4?'_F_':'_G_')+(j+1):'_Latihan_'+(g+1))
+     const task=id+(id==='BM_Darjah5_Karangan2'?'_'+(j+1):id.endsWith('Ujian')?'':writing?(g===3?'_E_':g===4?'_F_':'_G_')+(j+1):'_Latihan_'+(g+1))
      const rec=list.find(r=>r.exercise===task)
      if(!rec||data[g+'-'+j])continue
      data[g+'-'+j]={done:true,ok:writing||rec.best==null?null:j<Math.round(rec.best*n/100)}
@@ -61,7 +61,7 @@
    r.done=true
    if(answer)r.answer=answer
    save()
-   if(ok==null){window.recordQuiz?.(null,(g===3?'_E_':g===4?'_F_':'_G_')+(j+1));return}
+   if(ok==null){window.recordQuiz?.(null,page==='BM_Darjah5_Karangan2'?'_'+(j+1):(g===3?'_E_':g===4?'_F_':'_G_')+(j+1));return}
    const rows=Array.from({length:sizes[page][g]},(_,k)=>data[g+'-'+k])
    if(rows.every(x=>x?.done))window.recordQuiz?.(Math.round(100*rows.filter(x=>x.ok).length/rows.length),page.endsWith('Ujian')?'':'_Latihan_'+(g+1))
   },

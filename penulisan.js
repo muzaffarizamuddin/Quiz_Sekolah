@@ -37,6 +37,48 @@ const newTopics = [
  ['Menyusun meja dan kerusi','Melaksanakan jadual tugas harian','Menghias kelas dengan hasil kerja murid','Bekerjasama dan menjaga kemudahan kelas']]
 ]
 
+const gExtraExamples = [["Pada bulan Ogos, sekolah saya mengadakan sambutan Hari Kebangsaan di dewan. Kami memakai pakaian berwarna-warni dan membawa Jalur Gemilang.","Majlis bermula dengan nyanyian lagu Negaraku. Selepas itu, kami menyaksikan persembahan tarian tradisional dan mendengar ucapan guru besar. Saya turut menyertai pertandingan menghias kelas dengan bendera. Kami bekerjasama sehingga tugas selesai.","Saya berasa bangga menjadi rakyat Malaysia. Sambutan ini mengajar saya supaya menghargai keamanan dan memupuk semangat cinta akan negara."],["Pada hari Ahad, saya dan keluarga berkelah di pantai. Kami membawa makanan, minuman serta tikar untuk duduk bersama-sama.","Setibanya di pantai, kami memilih tempat yang teduh. Saya membina istana pasir bersama adik. Kami berenang di kawasan yang selamat dengan pengawasan ayah. Sebelum pulang, kami mengutip semua sampah dan membuangnya ke dalam tong.","Saya berasa gembira kerana dapat meluangkan masa bersama keluarga sambil menikmati keindahan pantai. Pengalaman itu akan sentiasa saya kenang."],["Pada malam Jumaat, saya mengikut ibu ke pasar malam berhampiran rumah. Suasana di sana meriah dengan pelbagai gerai.","Kami membeli sayur-sayuran dan buah-buahan untuk keperluan keluarga. Saya tertarik melihat seorang peniaga membuat apam balik. Ibu berpesan supaya saya membandingkan harga sebelum membeli barang. Saya juga membantu ibu membawa beg belanja.","Saya berasa seronok kerana dapat belajar membeli barang dengan berhemah. Kami pulang ke rumah selepas selesai membeli keperluan."],["Kelas yang bersih dan ceria menjadikan murid lebih selesa ketika belajar. Setiap murid perlu bertanggungjawab menjaga kebersihan kelas.","Kita hendaklah menyusun meja dan kerusi dengan kemas. Murid perlu menyapu lantai serta mengelap papan putih mengikut jadual tugas. Selain itu, kita boleh menghias sudut bacaan dengan hasil kerja murid yang menarik.","Kesimpulannya, kerjasama semua murid penting untuk mewujudkan kelas yang ceria. Kita juga harus menjaga kemudahan kelas dengan baik."]]
+gExtraExamples.forEach((example,j)=>newTopics[j+4].push(example))
+
+const secondTopics = [
+ ['Faedah membaca','perpustakaan.JPG','Murid membaca dan memilih buku di perpustakaan sekolah.',
+ 'Huraikan faedah amalan membaca dalam kehidupan murid.',
+ ['Menambahkan ilmu pengetahuan','Memperluas kosa kata dan meningkatkan kemahiran bahasa','Mengisi masa lapang dengan aktiviti berfaedah','Memupuk minat dan disiplin membaca'],
+ ['Membaca merupakan amalan yang baik. Murid boleh membaca buku cerita, majalah dan bahan ilmiah di perpustakaan pada waktu lapang.',
+ 'Melalui pembacaan, kita dapat menambah ilmu pengetahuan tentang pelbagai perkara. Selain itu, kita dapat mempelajari perkataan baharu dan meningkatkan kemahiran menulis. Membaca juga membantu kita mengisi masa lapang dengan aktiviti yang berfaedah.',
+ 'Kesimpulannya, kita hendaklah menjadikan amalan membaca sebagai tabiat harian. Ilmu yang diperoleh berguna untuk masa hadapan.']],
+ ['Lawatan ke klinik kesihatan','klinik.JPG','Pesakit berdaftar, menunggu giliran dan diperiksa oleh doktor di klinik.',
+ 'Ceritakan pengalaman kamu mendapatkan rawatan di klinik kesihatan.',
+ ['Sebab kamu pergi ke klinik dan teman kamu','Mendaftar dan menunggu giliran dengan sabar','Pemeriksaan doktor dan nasihat tentang kesihatan','Mengambil ubat mengikut arahan dan perasaan selepas rawatan'],
+ ['Pada hari Isnin, saya demam dan berasa letih. Ibu membawa saya ke klinik kesihatan berhampiran rumah.',
+ 'Setibanya di sana, ibu mendaftarkan nama saya di kaunter. Kami menunggu giliran dengan sabar. Doktor memeriksa suhu badan saya dan menasihati saya supaya minum banyak air serta berehat. Sebelum pulang, kami mengambil ubat di kaunter farmasi.',
+ 'Saya berasa lega selepas mendapat rawatan. Saya berazam untuk menjaga kesihatan diri dan mengambil ubat mengikut arahan doktor.']],
+ ['Pertandingan larian','murid_berlari.jpg','Murid-murid bersaing dalam acara lari berganti-ganti.',
+ 'Ceritakan pengalaman kamu menyertai pertandingan larian di sekolah.',
+ ['Berlatih dan membuat persediaan','Suasana sebelum perlumbaan bermula','Berusaha sehingga garisan penamat','Keputusan dan semangat kesukanan'],
+ ['Pada minggu lalu, saya menyertai pertandingan larian di sekolah. Sebelum pertandingan, saya berlatih bersama rakan-rakan setiap petang.',
+ 'Pada hari pertandingan, saya berasa gementar ketika berdiri di garisan permulaan. Apabila wisel dibunyikan, saya berlari sekuat hati. Walaupun penat, saya meneruskan larian sehingga garisan penamat. Rakan-rakan memberikan sorakan semangat.',
+ 'Saya berasa bangga walaupun hanya mendapat tempat kedua. Pengalaman ini mengajar saya supaya tidak mudah berputus asa.']],
+ ['Malam unggun api','k_unggun_api.jpg','Unggun api yang menyala di kawasan lapang.',
+ 'Ceritakan pengalaman kamu menyertai malam unggun api semasa perkhemahan.',
+ ['Masa dan tempat aktiviti berlangsung','Mendengar arahan keselamatan guru','Menyanyi dan membuat persembahan bersama rakan','Mengemas kawasan serta perasaan selepas aktiviti'],
+ ['Pada Sabtu lalu, saya menyertai malam unggun api semasa perkhemahan di sekolah. Kami berkumpul di padang selepas makan malam.',
+ 'Guru menyalakan unggun api dan mengingatkan kami supaya duduk pada jarak yang selamat. Kami menyanyi bersama-sama sambil bertepuk tangan. Setiap kumpulan mempersembahkan lakonan pendek. Selepas aktiviti tamat, guru memadamkan api manakala kami mengemas kawasan.',
+ 'Saya berasa gembira kerana dapat mengeratkan persahabatan. Pengalaman malam itu mengajar saya tentang kerjasama dan kepentingan mematuhi arahan.']],
+ ['Keselamatan di jalan raya','keselamatan_jalan_raya_di_depan_sekolah.jfif','Kenderaan dan petugas lalu lintas di hadapan sekolah.',
+ 'Terangkan langkah-langkah menjaga keselamatan di jalan raya di hadapan sekolah.',
+ ['Berjalan di laluan pejalan kaki','Melihat kanan, kiri dan kanan sebelum melintas','Menggunakan lintasan pejalan kaki dan mengikut arahan petugas lalu lintas','Mengelakkan bermain atau berlari di kawasan jalan raya']],
+ ['Menjaga kebersihan pantai','pantai.JPG','Keluarga berkelah dan membina istana pasir di pantai; perkataan bantuan di bahagian atas.',
+ 'Terangkan cara-cara menjaga kebersihan pantai ketika berkelah.',
+ ['Membawa beg sampah sendiri','Mengutip sisa makanan dan bungkusan selepas berkelah','Menggunakan tong sampah dan menjaga hidupan laut','Mengajak ahli keluarga menjaga alam sekitar']],
+ ['Membeli-belah di pasar','pasar.JPG','Ibu dan anak membeli sayur serta buah-buahan di pasar.',
+ 'Ceritakan pengalaman kamu mengikut ibu membeli-belah di pasar.',
+ ['Masa dan tujuan ke pasar','Suasana pasar dan pelbagai barang jualan','Memilih buah-buahan dan sayur-sayuran yang segar','Membayar barang, membantu ibu dan perasaan ketika pulang']],
+ ['Bermain di taman permainan','taman_permainan.JPG','Kanak-kanak bermain gelongsor dan buaian; perkataan bantuan di bahagian atas.',
+ 'Ceritakan pengalaman kamu bermain di taman permainan bersama kawan-kawan.',
+ ['Masa dan tempat kamu bermain','Bermain gelongsor dan buaian bersama kawan-kawan','Bergilir-gilir dan menjaga keselamatan semasa bermain','Perasaan gembira dan pulang sebelum hari gelap']]
+]
+
 const topics = [
  ['Selamat Hari Guru','hari_guru.JPG','Murid dan guru di bawah sepanduk Hari Guru.',
   'Ceritakan pengalaman kamu semasa sambutan Hari Guru dan cara kamu menghargai guru.',
@@ -111,8 +153,8 @@ window.addEventListener('blur',hideExamples)
 window.addEventListener('pagehide',hideExamples)
 document.addEventListener('visibilitychange',hideExamples)
 function picture(title){
- const topic=topics.concat(extraTopics,newTopics).find(t=>t[0]===title)
- return topic ? '<img class="stimulus" src="' + (topic[1].startsWith('k_')?'images/':'image%20BM/') + topic[1]+'" alt="'+topic[2]+'">' : ''
+ const topic=topics.concat(extraTopics,newTopics,secondTopics).find(t=>t[0]===title)
+ return topic ? '<img class="stimulus" src="' + (topic[1].startsWith('k_')||topic[1]==='murid_berlari.jpg'?'images/':'image%20BM/') + topic[1]+'" alt="'+topic[2]+'">' : ''
 }
 const checks=[
  [/\b(disekolah|dirumah|dipadang|dikantin|didewan|ditaman|dikelas|dihadapan|kesekolah|kerumah|kekantin|kepadang)\b/gi,w=>'Kata sendi tempat ditulis berasingan. Cuba “'+w.slice(0,2)+' '+w.slice(2)+'”.'],
@@ -157,17 +199,17 @@ function review(value,box){
  box.append(preview,list)
 }
 const drafts=new Map()
-function writing(paper,seriesG=false){
+function writing(paper,seriesG=false,seriesH=false){
  panel.innerHTML='<label>Pilih tajuk<select id="tajuk"></select></label><div id="task"></div>'
  const select=panel.querySelector('select'),task=panel.querySelector('#task')
- const available=seriesG?newTopics:paper?topics:topics.concat(extraTopics)
+ const available=seriesH?secondTopics:seriesG?newTopics:paper?topics:topics.concat(extraTopics)
  if(i>=available.length)i=0
  available.forEach(([title],j)=>select.add(new Option(title,j)))
  select.selectedIndex=i
  function loadTopic(){
   i=select.selectedIndex
   const [title,,,prompt,hints,example]=available[i]
-  const story=seriesG||i===0||i>=topics.length
+  const story=seriesH||seriesG||i===0||i>=topics.length
   task.innerHTML=picture(title)+'<h2>'+prompt+'</h2><p>'+
    (story?'Tulis karangan antara 50 hingga 80 patah perkataan.':'Tulis satu perenggan yang tidak melebihi 50 patah perkataan.')+
    '</p><h3>Peta minda</h3><div class="map"><strong>'+title+'</strong></div><div class="reveal"></div>'
@@ -211,7 +253,7 @@ function writing(paper,seriesG=false){
   }else if(example)addExample(area,example)
   const input=area.querySelector('textarea'),count=area.querySelector('b'),saved=area.querySelector('small')
   const topicIndex=i
-  const taskId='BM_Darjah5_'+(seriesG?'G':'E')+'_'+(topicIndex+1)
+  const taskId=seriesH?'BM_Darjah5_Karangan2_'+(topicIndex+1):'BM_Darjah5_'+(seriesG?'G':'E')+'_'+(topicIndex+1)
   const cloud=window.cloudWriting?.(taskId)
   const signed=!!sessionStorage.getItem('quiz-ticket')
   const storage=signed?sessionStorage:localStorage
@@ -236,7 +278,7 @@ function writing(paper,seriesG=false){
   const finish=button(area,'Tandakan selesai',async()=>{
    finish.disabled=true
    if(cloud&&!(await cloud.save({text:input.value},true))){finish.disabled=false;return}
-   levels.complete(seriesG?5:3,topicIndex,null)
+   levels.complete(seriesH?0:seriesG?5:3,topicIndex,null)
    finish.disabled=true;finish.textContent='✓ Selesai'
   })
   finish.disabled=!input.value.trim()
@@ -259,4 +301,6 @@ function writing(paper,seriesG=false){
  select.onchange=loadTopic
  loadTopic()
 }
+
+
 

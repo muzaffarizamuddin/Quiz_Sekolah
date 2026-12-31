@@ -130,12 +130,18 @@
    if(current?.done)status.parentElement.nextElementSibling.textContent=current.final?'Semak':'Sambung'
   }
   const xp=list.reduce((sum,r)=>sum+Number(r.xp),0)
-  const levels=[[0,'🪵 Wood'],[50,'⚙️ Iron'],[150,'🥇 Gold'],[300,'💎 Emerald']]
+  const levels=[[0,'🪵 Wood'],[50,'⚙️ Iron'],[150,'🥇 Gold'],[300,'Emerald'],[450,'Sapphire'],[600,'Ruby'],[800,'💎 Diamond'],[1000,'🏆 Champion']]
   const n=levels.filter(([v])=>xp>=v).length
-  el('player').textContent=name+' · '+levels[n-1][1]+' · '+xp+' XP'
+  function appendRank(node,rank){
+   if(['Emerald','Sapphire','Ruby'].includes(rank)){
+    const gem=document.createElement('span');gem.className='rank-gem '+rank.toLowerCase();gem.setAttribute('aria-hidden','true');node.append(gem,' ')
+   }
+   node.append(rank)
+  }
+  const player=el('player');player.replaceChildren(name+' · ');appendRank(player,levels[n-1][1]);player.append(' · '+xp+' XP')
   el('level').max=levels[n]?.[0]||xp
   el('level').value=xp
-  el('goal').textContent=n===levels.length?'Tahniah! Tahap tertinggi.':(levels[n][0]-xp)+' XP lagi ke '+levels[n][1]
+  const goal=el('goal');goal.replaceChildren(n===levels.length?'Tahniah! Tahap tertinggi.':(levels[n][0]-xp)+' XP lagi ke ');if(n<levels.length)appendRank(goal,levels[n][1])
   el('summary').textContent='Kemajuan saya · '+list.length+' latihan selesai'
   el('history').replaceChildren()
   for(const item of list){
