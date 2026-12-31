@@ -132,6 +132,7 @@
   const xp=list.reduce((sum,r)=>sum+Number(r.xp),0)
   const levels=[[0,'🪵 Wood'],[50,'⚙️ Iron'],[150,'🥇 Gold'],[300,'Emerald'],[450,'Sapphire'],[600,'Ruby'],[800,'💎 Diamond'],[1000,'🏆 Champion']]
   const n=levels.filter(([v])=>xp>=v).length
+  document.body.dataset.rank=['wood','iron','gold','emerald','sapphire','ruby','diamond','champion'][n-1]
   function appendRank(node,rank){
    if(['Emerald','Sapphire','Ruby'].includes(rank)){
     const gem=document.createElement('span');gem.className='rank-gem '+rank.toLowerCase();gem.setAttribute('aria-hidden','true');node.append(gem,' ')

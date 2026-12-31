@@ -20,4 +20,5 @@ Use a local static HTTP server or the existing file:// workflow for basic previe
 
 Keep secret access keys outside this repository. The public Supabase publishable key in the JS client is intended for browser use. Admin access is independent of student credentials. Use Git status to check changes and publish through the user's usual workflow.
 
-XP ranks (family.js) retain Wood 0, Iron 50, Gold 150 and Emerald 300, with Sapphire 450, Ruby 600, Diamond 800 and Champion 1000. Gemstone CSS is in index.html.
+XP ranks (family.js) retain Wood 0, Iron 50, Gold 150 and Emerald 300, with Sapphire 450, Ruby 600, Diamond 800 and Champion 1000. Gemstone CSS is in index.html. Homepage rank colours and animations are in rank-theme.css, selected by family.js using body[data-rank].
+

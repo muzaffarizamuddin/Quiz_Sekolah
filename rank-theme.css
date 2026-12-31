@@ -1,0 +1,120 @@
+/* Homepage themes follow the rank calculated from the student's existing XP. */
+body {
+    --rank-base: #f4e6d2;
+    --rank-light: #fff8ed;
+    --rank-glow: #d9ab75;
+    --rank-accent: #94622f;
+    --rank-border: #dfc4a6;
+    --rank-card: #fff9ef;
+    --rank-sparkle: rgba(255,255,255,.48);
+    min-height: 100vh;
+    box-sizing: border-box;
+    isolation: isolate;
+    background-color: var(--rank-base);
+    background-image: radial-gradient(ellipse at 50% 4%, var(--rank-light), transparent 65%),
+                      linear-gradient(135deg, var(--rank-base), var(--rank-light));
+    background-attachment: fixed;
+    transition: background-color .4s ease;
+}
+body[data-rank="iron"] {
+    --rank-base: #cbd5e1; --rank-light: #f4f7fa; --rank-glow: #8b9caf;
+    --rank-accent: #526680; --rank-border: #aab9c9; --rank-card: #f2f5f8;
+}
+body[data-rank="gold"] {
+    --rank-base: #ffe2a0; --rank-light: #fff9e7; --rank-glow: #efae26;
+    --rank-accent: #a3650b; --rank-border: #dfb85e; --rank-card: #fff6da;
+}
+body[data-rank="emerald"] {
+    --rank-base: #a6e6c9; --rank-light: #effff6; --rank-glow: #12b886;
+    --rank-accent: #087a58; --rank-border: #88cdb2; --rank-card: #eefbf3;
+}
+body[data-rank="sapphire"] {
+    --rank-base: #a9ccff; --rank-light: #eff7ff; --rank-glow: #417be8;
+    --rank-accent: #2455a8; --rank-border: #8bb6ee; --rank-card: #edf5ff;
+}
+body[data-rank="ruby"] {
+    --rank-base: #f9b4c4; --rank-light: #fff1f5; --rank-glow: #d94172;
+    --rank-accent: #a3224e; --rank-border: #e8a1b6; --rank-card: #fff1f5;
+}
+body[data-rank="diamond"] {
+    --rank-base: #b7e7fa; --rank-light: #f3feff; --rank-glow: #48c4da;
+    --rank-accent: #116f92; --rank-border: #94d3e5; --rank-card: #effaff;
+    --rank-sparkle: rgba(255,255,255,.88);
+}
+body[data-rank="champion"] {
+    --rank-base: #e0cef9; --rank-light: #fff5db; --rank-glow: #ad78e8;
+    --rank-accent: #6743a5; --rank-border: #c8abea; --rank-card: #fff9ee;
+    --rank-sparkle: rgba(255,255,255,.9);
+    background-image: radial-gradient(ellipse at 90% 10%, #a6dfff 0, transparent 45%),
+                      radial-gradient(ellipse at 0% 65%, #ffd29b 0, transparent 48%),
+                      linear-gradient(145deg, #e0cef9, #fff5db 70%);
+}
+body::before, body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+body::before {
+    background-image: radial-gradient(ellipse at 7% 15%, var(--rank-glow), transparent 43%),
+                      radial-gradient(ellipse at 93% 83%, var(--rank-glow), transparent 46%);
+    opacity: .16;
+}
+body::after {
+    background-image: radial-gradient(circle at 25% 25%, var(--rank-sparkle) 0 2px, transparent 3px),
+                      radial-gradient(circle at 70% 80%, var(--rank-sparkle) 0 1px, transparent 2px);
+    background-size: 92px 102px, 137px 151px;
+    opacity: 0;
+}
+body[data-rank="gold"]::before {
+    animation: rank-glow 12s ease-in-out infinite alternate;
+    opacity: .34;
+}
+body:is([data-rank="emerald"],[data-rank="sapphire"],[data-rank="ruby"])::before {
+    animation: rank-glow 10s ease-in-out infinite alternate;
+    opacity: .42;
+}
+body:is([data-rank="emerald"],[data-rank="sapphire"],[data-rank="ruby"])::after {
+    opacity: .48;
+    animation: rank-drift-gems 24s linear infinite;
+}
+body:is([data-rank="diamond"],[data-rank="champion"])::before {
+    opacity: .52;
+    animation: rank-glow 7s ease-in-out infinite alternate;
+}
+body:is([data-rank="diamond"],[data-rank="champion"])::after {
+    opacity: .85;
+    background-size: 67px 73px, 105px 114px;
+    animation: rank-drift 15s linear infinite, rank-sparkle 5s ease-in-out infinite alternate;
+}
+@keyframes rank-glow {
+    from { transform: translate(-3%, -2%) scale(1.05); opacity: .2; }
+    to { transform: translate(3%, 2%) scale(1.15); opacity: .58; }
+}
+@keyframes rank-drift-gems {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 184px -204px, -274px -302px; }
+}
+@keyframes rank-drift {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 134px -146px, -210px -228px; }
+}
+@keyframes rank-sparkle {
+    from { opacity: .35; }
+    to { opacity: .9; }
+}
+/* Keep the learning surfaces opaque and legible at every rank. */
+body[data-rank] #family {
+    background: var(--rank-card);
+    border-color: var(--rank-border);
+    box-shadow: 0 5px 18px rgba(15,23,42,.09);
+}
+body[data-rank] #family progress { accent-color: var(--rank-accent); }
+body[data-rank] #player { color: var(--rank-accent); }
+body[data-rank] .quiz-card { border-color: var(--rank-border); }
+body[data-rank] details:not(#family details)>summary { border-color: var(--rank-border); }
+@media (prefers-reduced-motion: reduce) {
+    body, body::before, body::after { animation: none !important; transition: none !important; }
+}
+
