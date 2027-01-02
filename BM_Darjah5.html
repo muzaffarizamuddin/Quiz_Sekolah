@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Praktis Karangan · Darjah 5</title><link rel="stylesheet" href="praktis.css">
+<title>Praktis Karangan · Darjah 5</title><link rel="stylesheet" href="praktis.css"><link rel="stylesheet" href="parent-mode.css">
 <body><main>
 <a href="index.html#darjah5">← Darjah 5</a> &nbsp; / &nbsp; Bahasa Melayu
 <h1>Praktis Karangan</h1>
@@ -8,7 +8,7 @@
 <p>Markah berdasarkan percubaan pertama. Karangan E, F dan G dikira sebagai latihan selesai sahaja.</p><script src="levels.js"></script>
 <label>Latihan <select id="menu"></select></label>
 <section id="panel"></section>
-</main><script src="supabase.min.js"></script><script src="family.js"></script><script src="penulisan.js"></script><script>
+</main><script src="supabase.min.js"></script><script src="parent-mode.js"></script><script src="family.js"></script><script src="penulisan.js"></script><script>
 const panel=document.querySelector('#panel'), menu=document.querySelector('#menu')
 let i=0
 function shuffle(a){
@@ -112,10 +112,17 @@ function show(){
  const [title,prompt,...pairs]=set[i]
  panel.innerHTML=`<b>Soalan ${i+1} daripada ${set.length}</b><h2>${title}</h2>${picture(title)}<p>${prompt}</p>
  <p class="line">Pilih contoh yang paling menepati kehendak soalan.</p>`
+ const taskId='BM_Darjah5_Q_'+(menu.selectedIndex+1)+'_'+(i+1)
+ if(parentReview.active){
+  for(const k of [0,2,4]){const p=document.createElement('p');p.style.whiteSpace='pre-wrap';p.textContent=pairs[k];panel.append(p);const clue=document.createElement('p');clue.textContent=pairs[k+1];panel.append(clue)}
+  parentReview.nav(panel,i,set.length,j=>{i=j;show()});parentReview.editor(panel,taskId);return
+ }
+ window.showTeacherFeedback?.(taskId,panel)
  const buttons=[]
  shuffle([0,2,4]).forEach((k,j)=>{
   const sample=pairs[k]
   const b=button(panel,'Contoh '+ 'ABC'[j]+' · '+sample.trim().split(/\s+/).length+' patah perkataan\n'+sample,()=>{
+   captureAnswer(taskId,sample,!k,!k)
    if(k)levels.first(menu.selectedIndex,i,false)
    else levels.complete(menu.selectedIndex,i,true)
    note.hidden=false
@@ -142,7 +149,7 @@ function show(){
 let set
 groups.push(['Bahagian E · Taip karangan',topics],['Bahagian F · Tulis di atas kertas',topics],['Bahagian G · Karangan bergambar 2',newTopics])
 groups.forEach(([label],j)=>menu.add(new Option((j+1)+' · '+label,j)))
-function start(){if(menu.selectedIndex>=3){i=levels.next(menu.selectedIndex);set=topics;writing(menu.selectedIndex===4,menu.selectedIndex===5);return}i=levels.next(menu.selectedIndex);set=groups[menu.selectedIndex][1];show()}
+function start(){if(menu.selectedIndex>=3){i=parentReview.active?0:levels.next(menu.selectedIndex);set=topics;writing(menu.selectedIndex===4,menu.selectedIndex===5);return}i=parentReview.active?0:levels.next(menu.selectedIndex);set=groups[menu.selectedIndex][1];show()}
 menu.selectedIndex=Math.max(0,groups.findIndex(([,rows],g)=>Array.from({length:g===3?8:rows.length}).some((_,j)=>!levels.data[g+'-'+j]?.done)))
 menu.onchange=start
 start()

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Membina Ayat · Darjah 3</title><link rel="stylesheet" href="praktis.css">
+<title>Membina Ayat · Darjah 3</title><link rel="stylesheet" href="praktis.css"><link rel="stylesheet" href="parent-mode.css">
 <body><main>
 <a href="index.html#darjah3">← Darjah 3</a> &nbsp; / &nbsp; Bahasa Melayu
 <h1>Membina Ayat</h1>
@@ -8,7 +8,7 @@
 <p>Markah berdasarkan percubaan pertama.</p><script src="levels.js"></script>
 <label>Latihan <select id="menu"></select></label>
 <section id="panel"></section>
-</main><script>
+</main><script src="supabase.min.js"></script><script src="parent-mode.js"></script><script src="family.js"></script><script>
 const panel=document.querySelector('#panel'), menu=document.querySelector('#menu')
 let i=0
 function shuffle(a){
@@ -83,7 +83,17 @@ function show(){
  <div class="line" aria-live="polite"></div><div class="bank"></div>
  <div class="tools"></div><div role="status"></div>`
  const [line,bank,tools,msg]=panel.querySelectorAll('.line,.bank,.tools,[role=status]')
+ const taskId="BM_Darjah3_Q_"+(menu.selectedIndex+1)+"_"+(i+1)
+ if(parentReview.active){
+  line.textContent=choices?s:"Susun kad menjadi ayat."
+  for(const word of (choices||s).split("|")){const card=button(bank,word,()=>{});card.disabled=true}
+  const h=document.createElement("p");h.textContent=hint||"Petunjuk: Siapa? → Buat apa?";tools.append(h)
+  const correct=document.createElement("p");correct.textContent="Jawapan betul: "+(choices?s.replace("___",choices.split("|")[0]):s.replaceAll("|"," "));panel.append(correct)
+  parentReview.nav(panel,i,set.length,j=>{i=j;show()});parentReview.editor(panel,taskId);return
+ }
+ window.showTeacherFeedback?.(taskId,panel)
  function done(sentence){
+  captureAnswer(taskId,sentence,true,true)
   levels.complete(menu.selectedIndex,i,true)
   line.textContent=sentence
   line.classList.add('answer')
@@ -99,7 +109,7 @@ function show(){
   for(const w of shuffle(words)){
    const b=button(bank,w,()=>{
     if(w===words[0])done(s.replace('___',w))
-    else{levels.first(menu.selectedIndex,i,false);b.disabled=true;msg.textContent='Cuba lagi. '+hint}
+    else{captureAnswer(taskId,s.replace("___",w),false);levels.first(menu.selectedIndex,i,false);b.disabled=true;msg.textContent='Cuba lagi. '+hint}
    })
   }
   button(tools,'Petunjuk',()=>msg.textContent=hint)
@@ -113,6 +123,7 @@ function show(){
  for(const w of order){
   const b=button(bank,w,()=>{
    if(w!==words[used.length]){
+    captureAnswer(taskId,[...used,w].join(" "),false)
     levels.first(menu.selectedIndex,i,false)
     msg.textContent=used.length?'Hampir! Cuba kad lain atau tekan Petunjuk.':'Cari orang yang melakukan perbuatan itu.'
     return
@@ -121,6 +132,7 @@ function show(){
    b.disabled=true
    line.textContent=used.join(' ')
    msg.textContent='Teruskan!'
+   if(used.length<words.length)captureAnswer(taskId,used.join(' '),null)
    if(used.length===words.length)done(line.textContent+'.')
   })
  }
@@ -129,8 +141,8 @@ function show(){
 
 let set
 groups.forEach(([label],j)=>menu.add(new Option((j+1)+' · '+label,j)))
-function start(){i=levels.next(menu.selectedIndex);set=groups[menu.selectedIndex][1];show()}
+function start(){i=parentReview.active?0:levels.next(menu.selectedIndex);set=groups[menu.selectedIndex][1];show()}
 menu.selectedIndex=Math.max(0,groups.findIndex(([,rows],g)=>rows.some((_,j)=>!levels.data[g+'-'+j]?.done)))
 menu.onchange=start
 start()
-</script><script src="supabase.min.js"></script><script src="family.js"></script></body></html>
+</script></body></html>

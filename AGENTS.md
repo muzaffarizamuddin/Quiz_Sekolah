@@ -22,3 +22,9 @@ Keep secret access keys outside this repository. The public Supabase publishable
 
 XP ranks (family.js) retain Wood 0, Iron 50, Gold 150 and Emerald 300, with Sapphire 450, Ruby 600, Diamond 800 and Champion 1000. Gemstone CSS is in index.html. Homepage rank colours and animations are in rank-theme.css, selected by family.js using body[data-rank].
 
+## Inline parent mode (Darjah 3 and 5)
+
+The homepage Ibu bapa / Admin link opens a password dialog. parent-mode.js uses quiz_parent_session to exchange the administrator password for an expiring ticket in sessionStorage. The selected nickname is stored in the same tab. Parents navigate the grade cards and original workbooks with answer editors, images, hints and example paragraphs. Parent-mode pages disable student answer submission and reset. Darjah 4 review links are disabled until integrated. The original admin.html remains available as a fallback for analytics and reviewing saved records; parent-mode also displays aggregate analytics on the homepage.
+
+Objective answers are captured by family.js using the existing quiz_writing RPC, with per-question IDs listed in SUPABASE.md. Payload contains answer, attempts (up to 60 recent entries with answer and ok), done and firstCorrect. Score and XP remain in quiz_student. Parent review feedback and percentage are separate and visible to the student via quiz_feedback. Earlier results without captured answer text cannot be reconstructed. PDF papers already store all fields in their whole-paper snapshot; parent mode renders that state read-only and supports feedback and overall percentage.
+

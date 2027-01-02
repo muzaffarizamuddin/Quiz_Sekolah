@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Membina Ayat 2 · Darjah 3</title><link rel="stylesheet" href="praktis.css">
+<title>Membina Ayat 2 · Darjah 3</title><link rel="stylesheet" href="praktis.css"><link rel="stylesheet" href="parent-mode.css">
 <body><main><a href="index.html#darjah3">← Darjah 3</a>
 <h1>Membina Ayat 2</h1>
 <div id="live" aria-live="polite"></div><button id="restart">Mula semula sesi</button>
 <p>Susun semua kad. Tekan kad dalam ayat untuk mengalihkannya semula. Selepas dihantar, jawapan dikunci hingga sesi dimulakan semula.</p>
 <section id="panel"></section></main>
-<script src="levels.js"></script><script src="supabase.min.js"></script><script src="family.js"></script>
+<script src="levels.js"></script><script src="supabase.min.js"></script><script src="parent-mode.js"></script><script src="family.js"></script>
 <script>
 const items=[
  ['🐈 🐟','Kucing itu|makan|ikan|di dapur'],
@@ -19,8 +19,9 @@ const items=[
  ['🏫 🧹','Murid-murid|menyapu|lantai kelas|sebelum pulang']
 ]
 const panel=document.querySelector('#panel')
+let parentIndex=0
 function show(){
- const j=items.findIndex((_,i)=>!levels.data['0-'+i]?.done)
+ const j=parentReview.active?parentIndex:items.findIndex((_,i)=>!levels.data['0-'+i]?.done)
  if(j===-1){
   panel.innerHTML='<h2>Sesi selesai!</h2><p>Semak semula jawapan kamu.</p>'
   items.forEach(([,s],i)=>{
@@ -31,25 +32,29 @@ function show(){
   return
  }
  const [cue,s]=items[j],words=s.split('|'),picked=[]
+ const taskId="BM_Darjah3_Ujian_Q_"+(j+1)
+ if(parentReview.active){panel.innerHTML="<div class=scene>"+cue+"</div><h2>Susun kad menjadi ayat.</h2><p>"+[...words].reverse().join(" | ")+"</p><p>Jawapan betul: "+words.join(" ")+".</p>";parentReview.nav(panel,j,items.length,n=>{parentIndex=n;show()});parentReview.editor(panel,taskId);return}
  const cards=words.map((w,i)=>i)
  do{for(let i=cards.length-1;i>0;i--){
   const k=Math.floor(Math.random()*(i+1));[cards[i],cards[k]]=[cards[k],cards[i]]
  }}while(cards.every((v,i)=>i===v))
  panel.innerHTML='<b>Ayat '+(j+1)+' daripada '+items.length+'</b><div class="scene">'+cue+'</div><h3>Ayat saya</h3><div class="line"></div><div class="bank"></div><button class="primary" disabled>Hantar jawapan</button><p role="status"></p>'
  const [line,bank,send,msg]=panel.querySelectorAll('.line,.bank,.primary,[role=status]')
+ window.showTeacherFeedback?.(taskId,panel)
  function draw(){
   line.textContent=picked.length?'':'Pilih kad di bawah.'
   bank.replaceChildren()
   for(const i of [...picked,...cards.filter(i=>!picked.includes(i))]){
    const b=document.createElement('button'),inLine=picked.includes(i)
    b.textContent=words[i]
-   b.onclick=()=>{if(inLine)picked.splice(picked.indexOf(i),1);else picked.push(i);draw()}
+   b.onclick=()=>{if(inLine)picked.splice(picked.indexOf(i),1);else picked.push(i);captureAnswer(taskId,picked.map(k=>words[k]).join(" "),null);draw()}
    ;(inLine?line:bank).append(b)
   }
   send.disabled=picked.length!==words.length
  }
  send.onclick=()=>{
   const answer=picked.map(i=>words[i]).join(' '),ok=answer===words.join(' ')
+  captureAnswer(taskId,answer,ok,true)
   levels.complete(0,j,ok,answer)
   line.textContent=answer+'.'
   msg.textContent=ok?'✓ Tepat!':'✗ Jawapan dikunci. Ayat yang betul ialah “'+words.join(' ')+'.”'

@@ -1,5 +1,6 @@
 (()=>{
  const db=window.supabase.createClient('https://plslktovgslwtwowhzhy.supabase.co','sb_publishable_67E5qJXduoQeBlTYq-6oFw_TYIarxJU',{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'quiz-pin-api'}})
+ if(window.parentReview?.active)return
  const root=document.querySelector('#family')
  const key='quiz-ticket'
  const active=sessionStorage.getItem(key)
@@ -113,7 +114,43 @@
   document.addEventListener('focusout',()=>drafts.forEach(d=>d.flush()))
   window.addEventListener('beforeunload',e=>{if([...drafts.values()].some(d=>d.dirty?.())){e.preventDefault();e.returnValue=''}})
  }
- if(!root)return
+ // Save actual objective responses separately from the best-score record.
+ const answerRecords=new Map()
+ let answerStatus
+ function showAnswerStatus(message){
+  if(!answerStatus){answerStatus=document.createElement('small');answerStatus.setAttribute('role','status');document.querySelector('#panel')?.before(answerStatus)}
+  answerStatus.textContent=message
+ }
+ window.captureAnswer=(task,answer,ok=null,done=false)=>{
+  const cloud=window.cloudWriting?.(task)
+  if(cloud){showAnswerStatus('Menyimpan jawapan…');cloud.listen(showAnswerStatus)}
+  if(!answerRecords.has(task)){
+   const localKey='quiz-answer:'+task
+   const ready=cloud?cloud.ready.then(r=>r.draft||{}):Promise.resolve(JSON.parse(localStorage.getItem(localKey)||'{}'))
+   answerRecords.set(task,{ready,queue:Promise.resolve(),localKey})
+  }
+  const entry=answerRecords.get(task)
+  entry.queue=entry.queue.then(async()=>{
+   const record=await entry.ready
+   record.attempts=[...(record.attempts||[]),{answer:String(answer),ok}].slice(-60)
+   record.answer=String(answer);record.done=done
+   if(ok!==null&&record.firstCorrect==null)record.firstCorrect=ok
+   if(cloud)cloud.save(record,done)
+   else{localStorage.setItem(entry.localKey,JSON.stringify(record));showAnswerStatus('✓ Jawapan disimpan pada peranti ini')}
+  }).catch(()=>{
+   const panel=document.querySelector('#panel')
+   if(panel){let note=panel.querySelector('.answer-save-error');if(!note){note=document.createElement('p');note.className='answer-save-error';panel.append(note)}note.textContent='Jawapan tidak dapat disimpan dalam akaun.'}
+  })
+ }
+ if(!root){
+  if(window.levels){
+   if(active)call('load',{token:active}).then(data=>{
+    if(data?.scores)window.levels.syncScores(Object.entries(data.scores).map(([exercise,best])=>({exercise,best})))
+   }).catch(()=>{})
+   else window.levels.syncScores(Object.values(read()))
+  }
+  return
+ }
  const el=id=>document.getElementById(id)
  const tell=t=>el('familyMsg').textContent=t
  function render(name,list){

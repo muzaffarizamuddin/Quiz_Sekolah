@@ -231,12 +231,20 @@ function writing(paper,seriesG=false,seriesH=false){
   map.setAttribute('aria-live','polite')
   const area=document.createElement('div')
   task.append(area)
+  const reviewTask=seriesH?"BM_Darjah5_Karangan2_"+(i+1):"BM_Darjah5_"+(paper?"F":seriesG?"G":"E")+"_"+(i+1)
+  if(window.parentReview?.active){
+   nodes.forEach((node,j)=>{node.textContent=hints[j];node.className="open"});reveal.hidden=true
+   if(example){const heading=document.createElement("h3");heading.textContent="Contoh karangan";area.append(heading);const p=document.createElement("p");p.style.whiteSpace="pre-wrap";p.textContent=Array.isArray(example)?example.join("\n\n"):example;area.append(p)}
+   parentReview.editor(area,reviewTask);return
+  }
   if(paper){
    area.innerHTML='<h3>Karangan di atas kertas</h3><p>Sediakan kertas dan pensel. Tulis tajuk dan karangan dengan ayat sendiri. Apabila siap, semak perkara berikut.</p>'+
     ['Saya menjawab soalan.','Saya menyemak ejaan, huruf besar dan tanda baca.','Saya mengira jumlah perkataan.'].map(s=>'<label class="tick"><input type="checkbox"> '+s+'</label>').join('')+
     '<p>Serahkan kertas kepada ibu atau ayah untuk disemak.</p>'
+   window.showTeacherFeedback?.(reviewTask,area)
    const checks=[...area.querySelectorAll('input')]
    const done=button(area,'Tandakan selesai',()=>{
+    captureAnswer(reviewTask,"Karangan di atas kertas telah disiapkan.",null,true)
     levels.complete(4,i,null)
     done.disabled=true
     done.textContent='✓ Selesai'
@@ -293,7 +301,7 @@ function writing(paper,seriesG=false,seriesH=false){
     if(!input.isConnected)return
     if(data.draft){input.value=data.draft.text;update()}
     else if(input.value)cloud.save({text:input.value})
-    if(data.submitted){const old=document.createElement('details');const label=document.createElement('summary');label.textContent='Karangan terakhir dihantar';const text=document.createElement('p');text.style.whiteSpace='pre-wrap';text.textContent=data.submitted.text;old.append(label,text);area.append(old)}
+    if(data.submitted){levels.restoreSubmitted(seriesH?0:seriesG?5:3,topicIndex);const old=document.createElement('details');const label=document.createElement('summary');label.textContent='Karangan terakhir dihantar';const text=document.createElement('p');text.style.whiteSpace='pre-wrap';text.textContent=data.submitted.text;old.append(label,text);area.append(old)}
     input.disabled=false;finish.disabled=!input.value.trim();saved.textContent='✓ Draf akaun tersedia'
    }).catch(()=>{saved.textContent='Gagal memuatkan draf. Muat semula untuk mencuba lagi.'})
   }

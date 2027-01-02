@@ -69,3 +69,9 @@ Bahagian G in BM_Darjah5 uses task IDs BM_Darjah5_G_1 through _8 in both score a
 
 
 Karangan Bergambar 3 (BM_Darjah5_Karangan2.html) uses BM_Darjah5_Karangan2_1 through _8 for both draft and score RPCs.
+## Parent mode migration
+
+parent-mode.sql is the applied migration. quiz_private.parent_sessions stores only a SHA-256 ticket digest and two-hour expiry. quiz_parent_session(op, secret) accepts login (admin password) or logout (ticket). quiz_admin accepts a valid parent ticket or the existing password. The frontend keeps the temporary ticket in sessionStorage to navigate workbooks. Password rotation should also revoke outstanding parent sessions if immediate revocation is desired.
+
+Additional quiz_writing task IDs: BM_Darjah3_Q_<group 1–8>_<question 1–3>, BM_Darjah3_Ujian_Q_<question 1–8>, BM_Darjah5_Q_<group 1–3>_<question 1–4>, BM_Darjah5_F_<topic 1–3>. These capture objective attempts and paper-writing completion without changing quiz_student best scores. Objective payload is {answer, attempts:[{answer,ok}], done, firstCorrect}; the parent uses quiz_admin read/review and quiz_feedback. Legacy answers that were never stored cannot be recovered.
+

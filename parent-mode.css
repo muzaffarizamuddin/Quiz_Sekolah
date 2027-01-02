@@ -1,0 +1,14 @@
+.parent-banner,.parent-review{background:#f0f9ff;border:1px solid #9fc5de;border-radius:14px;padding:16px;margin:12px 0;color:#173b55;overflow-wrap:anywhere}
+.parent-banner h2,.parent-review h3{margin:0 0 10px}
+.parent-banner select,.parent-dialog input,.parent-review input,.parent-review select,.parent-nav select{max-width:100%;font:inherit;padding:8px;border:1px solid #9db6ca;border-radius:8px;background:white}
+.parent-banner button,.parent-review button,.parent-nav button,.parent-dialog button{font:inherit;background:#17678b;color:white;border:0;border-radius:8px;padding:9px 12px;margin:6px 3px;cursor:pointer}
+.parent-review label,.parent-dialog label{display:block;font-weight:650;margin-top:12px}
+.parent-review textarea,.parent-dialog input{display:block;width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid #9db6ca;border-radius:8px}
+.parent-original{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:white;border-radius:8px;padding:12px}
+.parent-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}
+.parent-nav button:disabled{opacity:.45}
+.parent-dialog{max-width:min(420px,85vw);width:100%;padding:20px;border:1px solid #91b6cf;border-radius:14px;color:#173b55}
+.parent-dialog::backdrop{background:rgba(15,35,53,.55)}
+.parent-disabled{opacity:.5;cursor:default}
+
+#live[hidden],#restart[hidden],#family[hidden]{display:none!important}

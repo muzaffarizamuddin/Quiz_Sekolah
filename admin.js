@@ -46,6 +46,7 @@ function displayVersion(){
  const out=$('original');out.replaceChildren()
  if(!data){out.textContent='No version saved.';return}
  if(typeof data.text==='string'){out.textContent=data.text;return}
+ if(data.answer!==undefined){out.textContent=data.answer+'\n\n'+(data.attempts||[]).map(a=>a.answer+(a.ok===null?'':a.ok?' ✓':' ✗')).join('\n');return}
  for(const [i,part] of (data.parts||[]).entries()){
   const h=document.createElement('h4');h.textContent='Section '+(i+1)+(part.locked?' · Submitted':' · Draft');out.append(h)
   part.answers.forEach((answer,j)=>{const p=document.createElement('p');p.textContent=(j+1)+'. '+(typeof answer==='number'?'Option '+(answer+1):answer)+(part.marks?.[j]!==undefined&&part.marks[j]!==''?' · '+part.marks[j]+' marks':'');out.append(p)})

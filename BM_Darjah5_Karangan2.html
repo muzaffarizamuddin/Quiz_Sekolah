@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Karangan Bergambar 3 · Darjah 5</title><link rel="stylesheet" href="praktis.css">
+<title>Karangan Bergambar 3 · Darjah 5</title><link rel="stylesheet" href="praktis.css"><link rel="stylesheet" href="parent-mode.css">
 <body><main>
 <a href="index.html#darjah5">← Darjah 5</a>
 <h1>Karangan Bergambar 3</h1>
@@ -8,10 +8,10 @@
 <p>Lapan tajuk latihan. Gunakan gambar dan peta minda untuk membina karangan sendiri.</p>
 <section id="panel"></section>
 </main>
-<script src="levels.js"></script><script src="supabase.min.js"></script><script src="family.js"></script><script src="penulisan.js"></script>
+<script src="levels.js"></script><script src="supabase.min.js"></script><script src="parent-mode.js"></script><script src="family.js"></script><script src="penulisan.js"></script>
 <script>
 const panel=document.querySelector('#panel')
-let i=levels.next(0)
+let i=parentReview.active?0:levels.next(0)
 function button(parent,label,action,cls=''){const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=action;parent.append(b);return b}
 writing(false,false,true)
 </script></body></html>
