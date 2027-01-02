@@ -75,3 +75,11 @@ parent-mode.sql is the applied migration. quiz_private.parent_sessions stores on
 
 Additional quiz_writing task IDs: BM_Darjah3_Q_<group 1–8>_<question 1–3>, BM_Darjah3_Ujian_Q_<question 1–8>, BM_Darjah5_Q_<group 1–3>_<question 1–4>, BM_Darjah5_F_<topic 1–3>. These capture objective attempts and paper-writing completion without changing quiz_student best scores. Objective payload is {answer, attempts:[{answer,ok}], done, firstCorrect}; the parent uses quiz_admin read/review and quiz_feedback. Legacy answers that were never stored cannot be recovered.
 
+
+## Darjah 4 workbook review
+
+Apply darjah4-parent.sql to extend quiz_writing to all 13 Darjah 4 module filename stems. The payload is {version:1,actions,submitted,percent}. It stores answer interaction references and input values in the existing draft/submitted revisions. quiz_student continues to persist best submitted scores. Parent mode replays the snapshot against the original workbook and uses quiz_admin read/review for a separate parent mark and feedback. Existing Siri 5/6 individual essay IDs remain valid. Earlier objective answers that were never stored cannot be recovered.
+
+## Tier avatar preference
+
+The applied tier-avatar.sql migration adds players.avatar with the default bear and permits only bear, harimau and kancil. quiz_avatar(op, token, choice) loads or saves that preference using quiz_student load authentication. Avatar artwork is chosen on the client from the existing score-derived rank and only the character ID is stored in Supabase. The RPC returns {avatar} or {error}.

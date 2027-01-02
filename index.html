@@ -141,7 +141,7 @@ details[open] summary{margin-bottom:14px}
 
 .rank-gem{display:inline-block;width:1em;height:1.18em;vertical-align:-.18em;clip-path:polygon(24% 0,76% 0,100% 23%,100% 77%,76% 100%,24% 100%,0 77%,0 23%);background:linear-gradient(135deg,var(--gem-light) 0 20%,var(--gem-dark) 21% 36%,var(--gem-light) 37% 63%,var(--gem-dark) 64% 80%,var(--gem-light) 81%);box-shadow:inset 0 0 0 3px var(--gem-dark)}
 .rank-gem.emerald{--gem-light:#45dd9c;--gem-dark:#086949}.rank-gem.sapphire{--gem-light:#7acbff;--gem-dark:#164db4}.rank-gem.ruby{--gem-light:#ff93aa;--gem-dark:#a10f42}
-</style><link rel="stylesheet" href="rank-theme.css"><link rel="stylesheet" href="parent-mode.css"></head><body><main class="portal-container">
+</style><link rel="stylesheet" href="rank-theme.css"><link rel="stylesheet" href="avatar-picker.css"><link rel="stylesheet" href="parent-mode.css"></head><body><main class="portal-container">
 <header><h1>Kuiz Sekolah Rendah</h1><p class="subtitle">Pilih darjah untuk melihat latihan.</p></header>
 <style>
 #family{background:#eff6ff;border:1px solid #bfd8fa;border-radius:18px;padding:18px;margin-bottom:24px;color:#173861;line-height:1.65;overflow-wrap:anywhere}
@@ -153,11 +153,31 @@ details[open] summary{margin-bottom:14px}
 #player{font-size:20px}
 </style>
 <section id="family">
-<strong id="player">Kemajuan saya</strong>
-<progress id="level" aria-label="XP"></progress><small id="goal"></small>
+<div id="profileHeader">
+  <div id="avatarPanel" hidden>
+    <div class="avatar-portrait"><img id="avatarImage" alt="" width="600" height="600"></div>
+    <strong id="avatarName"></strong>
+  </div>
+  <div class="profile-details">
+    <div class="avatar-tools">
+      <button type="button" id="avatarChange">Tukar avatar</button>
+      <div id="avatarStatus" role="status"></div>
+    </div>
+    <div class="profile-progress">
+      <strong id="player">Kemajuan saya</strong>
+      <progress id="level" aria-label="XP"></progress><small id="goal"></small>
+    </div>
+  </div>
+</div>
 <details><summary id="summary">Rekod latihan</summary>
 10 XP bagi setiap latihan. Bonus berdasarkan markah terbaik sahaja (80–99% +15 XP, 100% +25 XP).
 <ul id="history"></ul></details>
+<dialog id="avatarDialog" aria-labelledby="avatarDialogTitle">
+  <div class="avatar-dialog-head"><h2 id="avatarDialogTitle">Pilih watak kamu</h2><button type="button" id="avatarClose" aria-label="Tutup">✕</button></div>
+  <p>Watak kamu akan berkembang apabila tahap XP meningkat.</p>
+  <div id="avatarOptions"></div>
+  <div id="avatarMessage" role="status"></div>
+</dialog>
 <div id="access" hidden>
 <form id="login" method="post" autocomplete="off">
 <label>Nama samaran <input id="nick" placeholder="PandaBiru" pattern="[A-Za-z][A-Za-z0-9_]{2,19}" maxlength="20" required autocapitalize="none" spellcheck="false" title="3–20 aksara. Mulakan dengan huruf."></label>
@@ -300,4 +320,4 @@ if(panel instanceof HTMLDetailsElement)panel.open=true
 }
 buka()
 window.onhashchange=buka
-</script><script src="supabase.min.js"></script><script src="levels.js"></script><script src="parent-mode.js"></script><script src="family.js"></script></body></html>
+</script><script src="supabase.min.js"></script><script src="levels.js"></script><script src="parent-mode.js"></script><script src="avatar-picker.js"></script><script src="family.js"></script></body></html>

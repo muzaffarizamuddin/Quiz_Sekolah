@@ -231,16 +231,24 @@
       ta.addEventListener('input', updateCount);
       const taskId=location.pathname.split('/').pop().replace('.html','')+'_'+ki;
       const cloud=window.cloudWriting?.(taskId);
+      const parent=window.parentReview;
       const status=el('div','counter');
       status.setAttribute('role','status');
-      if(cloud){
+      if(parent?.active){
+        ta.readOnly=true;
+        parent.read(taskId).then(record=>{
+          ta.value=(record.draft||record.submitted)?.text||'';
+          updateCount();
+          parent.editor(wrap,taskId,{record,suppressAnswer:true});
+        }).catch(()=>{});
+      }else if(cloud){
         ta.disabled=true;
         cloud.listen(text=>status.textContent=text);
         status.textContent='Memuatkan draf…';
         cloud.ready.then(data=>{
           if(ta.isConnected){ta.value=data.draft?.text||'';updateCount();ta.disabled=false;status.textContent='✓ Draf akaun tersedia';}
         }).catch(()=>status.textContent='Gagal memuatkan draf. Muat semula halaman.');
-        ta.addEventListener('input',()=>cloud.save({text:ta.value}));
+        ta.addEventListener('input',()=>{if(!window.workbookRestoring)cloud.save({text:ta.value})});
       }else{
         const key='karangan:'+taskId;
         ta.value=localStorage.getItem(key)||'';

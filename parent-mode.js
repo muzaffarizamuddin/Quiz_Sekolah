@@ -3,7 +3,7 @@
  const tokenKey='quiz-parent-ticket',studentKey='quiz-parent-student'
  const page=location.pathname.split('/').pop().replace('.html','')
  const isHome=page==='index'||!page
- const supported=['BM_Darjah3','BM_Darjah3_Ujian','BM_Tahun3_2023','BM_SJK_Tahun3_2023','BM_Darjah5','BM_Darjah5_Karangan2']
+ const supported=['BM_Darjah3','BM_Darjah3_Ujian','BM_Tahun3_2023','BM_SJK_Tahun3_2023','BM_Darjah5','BM_Darjah5_Karangan2','Sains_Darjah4_Quiz','Sains_Darjah4_Quiz_2','Sains_Darjah4_Quiz_3','Sains_Darjah4_Quiz_4','BM_Karangan_Siri5','BM_Karangan_Siri6','English_UASA_Paper_A','English_UASA_Paper_B','BM_PSA_Kertas_Latihan','MT_Kertas_PSA','MT_Kertas_UASA','SN_Kertas_PSA','SN_Kertas_UASA']
  const token=()=>sessionStorage.getItem(tokenKey)
  const student=()=>sessionStorage.getItem(studentKey)
  const active=!!token()
